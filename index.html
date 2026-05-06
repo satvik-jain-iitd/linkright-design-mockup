@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkRight — Combined Design Mockup (all screens, single page)</title>
+  <meta name="description" content="Single-file rendering of all major LinkRight screens across 4 pillars (Scout, Sync, Sage, Broadcast). Built from /repo/website/src/app JSX as of 2026-05-06. Source of truth for UX critique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Token map mirrors /repo/website/src/app/globals.css verbatim.
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fraunces', 'Inter', 'serif'],
+          },
+          colors: {
+            primary: { 50:'#E6FAF8',100:'#B3F0EA',200:'#80E6DC',300:'#4DDCCE',400:'#26D4C2',500:'#0FBEAF',600:'#0C9A8E',700:'#09766D',800:'#06534D',900:'#03302D' },
+            secondary: { 50:'#FFF1ED',100:'#FFD9CF',200:'#FFB3A0',300:'#FF8D71',400:'#FF6F4A',500:'#FF5733',600:'#E04425',700:'#B3341C',800:'#862714',900:'#591A0D' },
+            tertiary: { 50:'#F3EEFA',100:'#DCC8F0',200:'#C5A6E6',300:'#AE84DC',400:'#9B6BD5',500:'#8B5CF6',600:'#7044D4',700:'#5A36AB',800:'#432882',900:'#2D1B59' },
+            gold: { 50:'#FEFBF0',100:'#FDF3D3',200:'#FAE5A0',300:'#F7D76D',400:'#F4C93A',500:'#E5B80B',600:'#C49B09',700:'#9A7A07' },
+            pink: { 50:'#FFF0F3',100:'#FFD6DE',200:'#FFADBD',300:'#FF839B',500:'#F05A79',700:'#B13355' },
+            skin: { 50:'#FDF6F0',100:'#F8E6D4',200:'#F1CDAA',300:'#E9B382',500:'#D48B56' },
+            sage: { 50:'#F3F6EA',100:'#E4EBD0',200:'#C9D4A8',300:'#AABA85',400:'#8FA572',500:'#6B8346',700:'#4A5D32',900:'#2E3B1E' },
+            brand: { teal:'#1F5F6B' },
+            ink: { DEFAULT:'#1A202C', soft:'#4A5568', muted:'#718096', line:'#E2E8F0', surface:'#FFFFFF', bg:'#FAFBFC' },
+            cta: { DEFAULT:'#FF5733', hover:'#E04425' },
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15,23,42,.04)',
+            card: '0 4px 12px rgba(15,23,42,.06)',
+            lift: '0 12px 32px rgba(15,23,42,.08)',
+            cta: '0 8px 24px rgba(255,87,51,.20)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background:#FAFBFC; color:#1A202C; }
+    .display { font-family: 'Fraunces', 'Inter', serif; }
+    .screen-frame { box-shadow: 0 24px 60px -20px rgba(15,23,42,.18), 0 8px 24px -8px rgba(15,23,42,.08); border-radius: 18px; overflow: hidden; background:#fff; border: 1px solid #E2E8F0; }
+    .pillar-bar { height: 4px; }
+    .toc-link:hover { color:#0FBEAF; }
+    .scroll-mt { scroll-margin-top: 92px; }
+    /* Pulsing dot used in Scout cooldown banner */
+    @keyframes pulse-dot { 0%,100% { opacity:1; transform:scale(1);} 50% {opacity:.4; transform:scale(1.4);} }
+    .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+    /* Mock data attribution */
+    .approx-badge { background:#FDF3D3; color:#9A7A07; border:1px solid #F4C93A; }
+    .verified-badge { background:#E6FAF8; color:#09766D; border:1px solid #4DDCCE; }
+  </style>
+</head>
+<body class="bg-ink-bg text-ink antialiased">
+
+<!-- ========================= TOP NAV (TOC) ========================= -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-ink-line">
+  <div class="max-w-[1280px] mx-auto px-6 py-3 flex items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <span class="text-base font-bold tracking-tight">Link<span class="text-primary-700">Right</span></span>
+      <span class="text-[11px] uppercase tracking-[0.18em] text-ink-muted">Combined Design Mockup · all screens</span>
+    </div>
+    <nav class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-ink-soft">
+      <a class="toc-link" href="#tokens">Tokens</a>
+      <a class="toc-link" href="#marketing">Marketing</a>
+      <a class="toc-link" href="#onboarding">Onboarding</a>
+      <a class="toc-link" href="#dashboard">Dashboard</a>
+      <a class="toc-link text-primary-700" href="#scout">Scout</a>
+      <a class="toc-link text-tertiary-700" href="#sync">Sync</a>
+      <a class="toc-link text-sage-700" href="#sage">Sage</a>
+      <a class="toc-link text-pink-700" href="#broadcast">Broadcast</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========================= INTRO + DESIGN TOKEN BAR ========================= -->
+<section id="tokens" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12 pb-10">
+  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-700">Source of truth · 2026-05-06</p>
+  <h1 class="display mt-2 text-4xl md:text-5xl font-bold tracking-tight">LinkRight — every screen, one page.</h1>
+  <p class="mt-3 max-w-2xl text-[16px] text-ink-soft">
+    Single-file mockup rebuilt from <code class="text-[13px] bg-ink-line/40 px-1.5 py-0.5 rounded">/repo/website/src/app/*</code> JSX.
+    Drop this into any UX critique tool. Each screen is a <code class="text-[12px] bg-ink-line/40 px-1.5 py-0.5 rounded">&lt;section data-screen data-pillar&gt;</code> block — cite IDs in feedback.
+  </p>
+
+  <!-- Palette swatches -->
+  <div class="mt-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+    <div><div class="h-12 rounded-lg bg-primary-500"></div><p class="mt-1.5 text-[11px] font-medium">Primary · Teal<br/><span class="text-ink-muted">#0FBEAF</span></p></div>
+    <div><div class="h-12 rounded-lg bg-cta"></div><p class="mt-1.5 text-[11px] font-medium">CTA · Coral<br/><span class="text-ink-muted">#FF5733</span></p></div>
+    <div><div class="h-12 rounded-lg bg-tertiary-500"></div><p class="mt-1.5 text-[11px] font-medium">Tertiary · Purple<br/><span class="text-ink-muted">#8B5CF6</span></p></div>
+    <div><div class="h-12 rounded-lg bg-sage-500"></div><p class="mt-1.5 text-[11px] font-medium">Sage · Interview<br/><span class="text-ink-muted">#6B8346</span></p></div>
+    <div><div class="h-12 rounded-lg bg-pink-500"></div><p class="mt-1.5 text-[11px] font-medium">Pink · Broadcast<br/><span class="text-ink-muted">#F05A79</span></p></div>
+    <div><div class="h-12 rounded-lg bg-gold-500"></div><p class="mt-1.5 text-[11px] font-medium">Gold · Premium<br/><span class="text-ink-muted">#E5B80B</span></p></div>
+    <div><div class="h-12 rounded-lg bg-skin-100 border border-skin-200"></div><p class="mt-1.5 text-[11px] font-medium">Skin · Onboarding<br/><span class="text-ink-muted">#F8E6D4</span></p></div>
+  </div>
+
+  <!-- Typography sample -->
+  <div class="mt-8 grid md:grid-cols-2 gap-6">
+    <div class="rounded-xl border border-ink-line bg-white p-5">
+      <p class="text-[11px] uppercase tracking-[0.18em] text-ink-muted">Sans · Inter</p>
+      <p class="mt-2 text-3xl font-bold tracking-tight">One place for every career move.</p>
+      <p class="mt-1 text-[15px] text-ink-soft">Apply sharper. Interview calmer. Show up consistently.</p>
+    </div>
+    <div class="rounded-xl border border-ink-line bg-white p-5">
+      <p class="text-[11px] uppercase tracking-[0.18em] text-ink-muted">Display · Fraunces (proposed)</p>
+      <p class="display mt-2 text-3xl font-bold tracking-tight">Your career, remembered.</p>
+      <p class="mt-1 text-[15px] text-ink-soft">Used sparingly on hero h1 + pillar entry headings.</p>
+    </div>
+  </div>
+
+  <!-- Verification legend -->
+  <div class="mt-8 flex flex-wrap items-center gap-3 text-[12px]">
+    <span class="verified-badge px-2 py-1 rounded-full font-medium">VERIFIED · rendered from page.tsx</span>
+    <span class="approx-badge px-2 py-1 rounded-full font-medium">APPROX · component shell only, inner widget inferred</span>
+    <span class="text-ink-muted">Honest scope — not all sub-components were read in this pass.</span>
+  </div>
+</section>
+
+<!-- ========================= P1 · MARKETING ========================= -->
+<div id="marketing" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-10">
+  <div class="flex items-baseline justify-between border-b border-ink-line pb-3">
+    <h2 class="text-2xl font-bold tracking-tight">P1 · Marketing & Acquisition</h2>
+    <span class="text-[12px] text-ink-muted">3 screens · top of funnel</span>
+  </div>
+</div>
+
+<!-- ===== Screen: Homepage ===== -->
+<section id="screen-home" data-screen="home" data-pillar="marketing" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-01 · Homepage</span>
+    <code class="text-[11px] text-ink-muted">/</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <!-- App nav -->
+    <div class="flex items-center justify-between px-8 py-4 border-b border-ink-line">
+      <div class="flex items-center gap-8">
+        <span class="text-base font-bold tracking-tight">Link<span class="text-primary-700">Right</span></span>
+        <nav class="hidden md:flex items-center gap-6 text-[13px] text-ink-soft">
+          <a>How it works</a><a>Pricing</a><a>Extension</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a class="text-[13px] text-ink-soft">Sign in</a>
+        <a class="rounded-lg bg-cta px-4 py-2 text-[13px] font-semibold text-white shadow-cta">Start for free</a>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="relative overflow-hidden px-6 pt-20 pb-16 text-center">
+      <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse at center, rgba(15,190,175,.08) 0%, transparent 70%);"></div>
+      <div class="relative z-10 mx-auto max-w-3xl">
+        <p class="mb-5 text-[11px] font-medium uppercase tracking-[0.14em] text-primary-700">Career OS · built in India</p>
+        <h1 class="text-4xl md:text-[64px] font-bold leading-[1.04] tracking-tight">One place for every career move.</h1>
+        <p class="mx-auto mt-5 max-w-2xl text-[22px] font-medium leading-snug text-ink-soft">Apply sharper. Interview calmer. Show up consistently.</p>
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a class="inline-flex items-center gap-2 rounded-lg bg-cta px-7 py-3.5 text-base font-semibold text-white shadow-cta">Start for free →</a>
+          <a class="rounded-lg border border-ink-line bg-white px-7 py-3.5 text-base font-medium">See how it works</a>
+        </div>
+        <p class="mt-5 text-[12px] text-ink-muted">Takes 90 seconds. No credit card.</p>
+      </div>
+    </div>
+    <!-- Proof tiles -->
+    <div class="px-6 pb-16">
+      <div class="mx-auto grid max-w-[1080px] gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-ink-line bg-white p-5 shadow-soft">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-tertiary-500/10 text-tertiary-700">●</div>
+          <h3 class="mt-3.5 text-[15px] font-semibold tracking-tight">A profile that remembers you.</h3>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">Every win, every project, every hard lesson. It compounds with you, not against the clock.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-line bg-white p-5 shadow-soft">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-500/10 text-primary-700">◎</div>
+          <h3 class="mt-3.5 text-[15px] font-semibold tracking-tight">Fewer tabs. Better shots.</h3>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">You've scrolled a hundred roles and applied to none. We bring the twenty worth your morning, each one answered in your voice.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-line bg-white p-5 shadow-soft">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-sage-500/10 text-sage-700">🎤</div>
+          <h3 class="mt-3.5 text-[15px] font-semibold tracking-tight">Walk in, knowing what you'll say.</h3>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">The panel is in three days. Drills pulled from your own wins, until the words are already yours.</p>
+        </div>
+        <div class="rounded-2xl border border-ink-line bg-white p-5 shadow-soft">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-pink-500/10 text-pink-700">✦</div>
+          <h3 class="mt-3.5 text-[15px] font-semibold tracking-tight">Stay visible, without the grind.</h3>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">Drafts in your voice, from what you've actually shipped. You approve. We post.</p>
+        </div>
+      </div>
+    </div>
+    <!-- How it works -->
+    <div class="border-t border-ink-line bg-white px-6 py-20">
+      <div class="mx-auto max-w-[1000px] text-center">
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-primary-700">How it works</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Three steps. One daily ritual.</h2>
+        <div class="mt-10 grid sm:grid-cols-3 gap-6">
+          <div class="text-center"><div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 text-[14px] font-bold text-white">01</div><h3 class="mt-3 text-base font-semibold">Drop your resume</h3><p class="mt-1.5 text-sm text-ink-muted">We parse it, show you what we understood, and start your profile.</p></div>
+          <div class="text-center"><div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 text-[14px] font-bold text-white">02</div><h3 class="mt-3 text-base font-semibold">Pick a role</h3><p class="mt-1.5 text-sm text-ink-muted">Honest match scores. We tell you why it's a fit and where the gaps are.</p></div>
+          <div class="text-center"><div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 text-[14px] font-bold text-white">03</div><h3 class="mt-3 text-base font-semibold">Ship the application</h3><p class="mt-1.5 text-sm text-ink-muted">Resume, cover letter, LinkedIn DM, recruiter email — all tailored.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- Final CTA -->
+    <div class="border-t border-ink-line px-6 py-16 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Ready in 90 seconds.</h2>
+      <p class="mt-3 text-sm text-ink-muted">Upload once. Ship applications for weeks.</p>
+      <a class="mt-7 inline-flex items-center gap-2 rounded-lg bg-cta px-7 py-3.5 text-base font-semibold text-white shadow-cta">Start for free →</a>
+    </div>
+    <!-- Footer -->
+    <div class="border-t border-ink-line px-6 py-8">
+      <div class="mx-auto flex max-w-[1080px] flex-col sm:flex-row items-center justify-between gap-3 text-sm text-ink-muted">
+        <span class="text-base font-bold tracking-tight text-ink">Link<span class="text-primary-700">Right</span></span>
+        <div class="flex gap-6"><a>Pricing</a><a>How it works</a><a>Privacy</a></div>
+        <span>Made in India 🇮🇳</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Screen: Pricing ===== -->
+<section id="screen-pricing" data-screen="pricing" data-pillar="marketing" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-02 · Pricing</span>
+    <code class="text-[11px] text-ink-muted">/pricing</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-8 py-14 text-center">
+      <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-primary-700">Pricing</p>
+      <h1 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Start free. Upgrade when you ship.</h1>
+      <p class="mt-3 text-[15px] text-ink-soft">One plan. No upsells.</p>
+    </div>
+    <div class="px-8 pb-14">
+      <div class="mx-auto grid max-w-[920px] md:grid-cols-2 gap-5">
+        <!-- Free -->
+        <div class="rounded-2xl border border-ink-line bg-white p-7">
+          <p class="text-[12px] uppercase tracking-[0.14em] text-ink-muted">Free</p>
+          <p class="mt-2 text-4xl font-bold">₹0<span class="text-base font-normal text-ink-muted">/mo</span></p>
+          <p class="mt-1 text-[13px] text-ink-muted">Try it without a card.</p>
+          <a class="mt-5 block w-full rounded-lg border border-ink-line bg-white px-5 py-3 text-center text-[14px] font-semibold">Start free</a>
+          <ul class="mt-6 space-y-2.5 text-[14px]">
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>3 tailored resumes / month</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>5 cover letters</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Top 5 role matches / day</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Career profile + 1 diary entry / week</li>
+          </ul>
+        </div>
+        <!-- Pro -->
+        <div class="relative rounded-2xl border-2 border-primary-500 bg-white p-7 shadow-card">
+          <span class="absolute -top-3 right-6 rounded-full bg-primary-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Recommended</span>
+          <p class="text-[12px] uppercase tracking-[0.14em] text-primary-700">Pro</p>
+          <p class="mt-2 text-4xl font-bold">₹999<span class="text-base font-normal text-ink-muted">/mo</span></p>
+          <p class="mt-1 text-[13px] text-ink-muted">For serious applicants.</p>
+          <a class="mt-5 block w-full rounded-lg bg-cta px-5 py-3 text-center text-[14px] font-semibold text-white shadow-cta">Upgrade to Pro</a>
+          <ul class="mt-6 space-y-2.5 text-[14px]">
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Unlimited tailored résumés</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Top 20 role matches refreshed daily</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>AI mock interviews — 40+ question types</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>LinkedIn scheduling, 30 posts / month</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Salary benchmarks for every role</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Priority support, 2-hour response</li>
+          </ul>
+          <p class="mt-4 text-[11px] text-pink-700">Broadcast is in early access · Comes to Pro in May 2026</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-ink-line bg-white px-8 py-10 text-center">
+      <p class="text-[12px] uppercase tracking-[0.14em] text-ink-muted">Help us shape pricing</p>
+      <h3 class="mt-1 text-xl font-semibold">What would you happily pay for this?</h3>
+      <div class="mx-auto mt-4 flex max-w-md gap-2">
+        <input class="flex-1 rounded-lg border border-ink-line px-4 py-2.5 text-[14px]" placeholder="₹ amount you'd pay / month" />
+        <button class="rounded-lg bg-primary-700 px-4 py-2.5 text-[14px] font-semibold text-white">Submit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Screen: Auth ===== -->
+<section id="screen-auth" data-screen="auth" data-pillar="marketing" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-03 · Auth (sign in / sign up)</span>
+    <code class="text-[11px] text-ink-muted">/auth</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="grid lg:grid-cols-[44%_56%]">
+      <!-- Left: warm skin promise -->
+      <div class="hidden lg:flex flex-col justify-between p-12" style="background:linear-gradient(140deg,#FDF6F0 0%, #F8E6D4 100%);">
+        <div>
+          <span class="text-base font-bold tracking-tight">Link<span class="text-primary-700">Right</span></span>
+        </div>
+        <div>
+          <h2 class="display text-4xl font-bold tracking-tight leading-tight">Your career, remembered.</h2>
+          <p class="mt-4 text-[15px] text-ink-soft">Upload a resume once. We keep it ready for every role you apply to.</p>
+          <ul class="mt-7 space-y-3 text-[14px]">
+            <li class="flex gap-3"><span class="mt-0.5 text-primary-700">✓</span>Five artefacts per application, one click.</li>
+            <li class="flex gap-3"><span class="mt-0.5 text-primary-700">✓</span>Honest match scores. We tell you the gaps too.</li>
+            <li class="flex gap-3"><span class="mt-0.5 text-primary-700">✓</span>Your first resume is free. No credit card.</li>
+          </ul>
+        </div>
+        <p class="text-[12px] text-ink-muted">Built in India. For PMs, by a PM.</p>
+      </div>
+      <!-- Right: form -->
+      <div class="p-10 md:p-14">
+        <h1 class="text-2xl font-bold tracking-tight">Create your account</h1>
+        <p class="mt-1 text-[14px] text-ink-soft">Sign in to continue where you left off.</p>
+        <button class="mt-7 flex w-full items-center justify-center gap-3 rounded-lg border border-ink-line bg-white px-5 py-3 text-[14px] font-semibold">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h5.91a5.04 5.04 0 0 1-2.19 3.31v2.77h3.55c2.08-1.92 3.23-4.74 3.23-8.11z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.27-2.65l-3.55-2.77a6.6 6.6 0 0 1-9.83-3.46H2.23v2.86A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.89 14.12A6.59 6.59 0 0 1 5.55 12c0-.74.13-1.46.34-2.12V7.02H2.23A11 11 0 0 0 1 12c0 1.78.43 3.46 1.23 4.98l3.66-2.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.65l3.15-3.15A11 11 0 0 0 2.23 7.02L5.89 9.88A6.6 6.6 0 0 1 12 5.38z"/></svg>
+          Continue with Google
+        </button>
+        <div class="my-5 flex items-center gap-3 text-[12px] text-ink-muted"><span class="h-px flex-1 bg-ink-line"></span>OR<span class="h-px flex-1 bg-ink-line"></span></div>
+        <label class="block text-[12px] font-medium text-ink-soft">Email</label>
+        <input class="mt-1 w-full rounded-lg border border-ink-line px-4 py-2.5 text-[14px]" placeholder="you@email.com" />
+        <label class="mt-4 block text-[12px] font-medium text-ink-soft">Password</label>
+        <input type="password" class="mt-1 w-full rounded-lg border border-ink-line px-4 py-2.5 text-[14px]" placeholder="••••••••" />
+        <button class="mt-6 w-full rounded-lg bg-cta px-5 py-3 text-[14px] font-semibold text-white shadow-cta">Create account</button>
+        <p class="mt-4 text-center text-[13px] text-ink-soft">Already have an account? <a class="font-semibold text-primary-700">Sign in</a></p>
+        <p class="mt-6 text-center text-[11px] text-ink-muted">By continuing, you agree to our Terms and Privacy Policy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P2 · ONBOARDING ========================= -->
+<div id="onboarding" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b border-ink-line pb-3">
+    <h2 class="text-2xl font-bold tracking-tight">P2 · Onboarding (5-step flow)</h2>
+    <span class="text-[12px] text-ink-muted">4 screens · Step bar persistent</span>
+  </div>
+</div>
+
+<!-- ===== Onboarding · Welcome / Resume Drop ===== -->
+<section id="screen-onb-welcome" data-screen="onboarding-welcome" data-pillar="onboarding" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-skin-500">SCREEN-04 · Onboarding · Welcome + Resume Drop</span>
+    <code class="text-[11px] text-ink-muted">/onboarding</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · OnboardingFlow inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-skin-200"></div>
+    <div class="px-8 py-10" style="background:linear-gradient(180deg,#FDF6F0 0%, #FFFFFF 60%);">
+      <!-- Step bar -->
+      <div class="mx-auto max-w-[820px]">
+        <div class="flex items-center gap-2 text-[11px] font-medium">
+          <span class="rounded-full bg-primary-500 text-white px-2.5 py-1">1 · Resume</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">2 · Profile</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">3 · Preferences</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">4 · Broadcast</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">5 · Find</span>
+        </div>
+        <p class="mt-7 text-[11px] uppercase tracking-[0.18em] text-skin-500">Step 1 of 5</p>
+        <h1 class="display mt-2 text-3xl md:text-[40px] font-bold leading-tight tracking-tight">Drop the resume you've been hiding in Drive.</h1>
+        <p class="mt-3 text-[16px] text-ink-soft">We'll parse it, show you what we understood, and never ask you to fill 200 fields.</p>
+        <!-- Drop zone -->
+        <div class="mt-8 rounded-2xl border-2 border-dashed border-skin-200 bg-white px-10 py-14 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-skin-100 text-skin-500 text-2xl">↑</div>
+          <p class="mt-4 text-[16px] font-semibold">Drop your resume here</p>
+          <p class="mt-1 text-[13px] text-ink-muted">PDF or DOCX · up to 5 MB · processed in your browser before upload</p>
+          <button class="mt-5 inline-flex items-center gap-2 rounded-lg bg-cta px-6 py-3 text-[14px] font-semibold text-white shadow-cta">Choose file</button>
+          <p class="mt-3 text-[12px] text-ink-muted">or <a class="underline">paste your LinkedIn URL</a></p>
+        </div>
+        <p class="mt-4 text-center text-[12px] text-ink-muted">Takes ~30s to parse. You'll see every field before we save it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Onboarding · Profile Highlights Review ===== -->
+<section id="screen-onb-profile" data-screen="onboarding-profile" data-pillar="onboarding" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-skin-500">SCREEN-05 · Onboarding · Review Highlights</span>
+    <code class="text-[11px] text-ink-muted">/onboarding/profile</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · ProfileHighlightsView inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-skin-200"></div>
+    <div class="px-8 py-10">
+      <div class="mx-auto max-w-[1080px]">
+        <!-- Step bar (compact) -->
+        <div class="flex items-center gap-2 text-[11px] font-medium">
+          <span class="rounded-full bg-primary-700 text-white px-2.5 py-1">1 · Resume ✓</span>
+          <span class="h-px flex-1 bg-primary-300"></span>
+          <span class="rounded-full bg-primary-500 text-white px-2.5 py-1">2 · Profile</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">3 · Preferences</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">4 · Broadcast</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-2.5 py-1">5 · Find</span>
+        </div>
+        <p class="mt-7 text-[11px] uppercase tracking-[0.18em] text-skin-500">Step 2 of 5</p>
+        <h1 class="display mt-2 text-3xl md:text-4xl font-bold tracking-tight">Your profile, in your words.</h1>
+        <p class="mt-3 text-[15px] text-ink-soft">We pulled <strong>23 highlights</strong> from your resume. Review, edit, or add ones we missed.</p>
+        <!-- Filter chips -->
+        <div class="mt-6 flex flex-wrap gap-2 text-[12px]">
+          <span class="rounded-full bg-primary-500 text-white px-3 py-1 font-medium">All · 23</span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-soft px-3 py-1">Work Experience · 14</span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-soft px-3 py-1">Projects · 5</span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-soft px-3 py-1">Skills · 4</span>
+        </div>
+        <!-- Highlights grid -->
+        <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Card x6 -->
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-400 transition">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-medium">Work · Sprinklr</span>
+              <span class="text-pink-700 font-semibold">P0</span>
+            </div>
+            <p class="mt-2 text-[14px] font-medium leading-snug">Built ML triage that cut moderator review time 40% across 11 social channels.</p>
+            <div class="mt-3 flex gap-2 text-[11px] text-ink-muted">
+              <button class="hover:text-primary-700">Edit</button><span>·</span>
+              <button class="hover:text-pink-700">Delete</button>
+            </div>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-400 transition">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-medium">Work · Amex</span>
+              <span class="text-secondary-700 font-semibold">P1</span>
+            </div>
+            <p class="mt-2 text-[14px] font-medium leading-snug">Led 4-engineer pod that shipped fraud-rules engine — saved $2.3M / year in chargebacks.</p>
+            <div class="mt-3 flex gap-2 text-[11px] text-ink-muted"><button>Edit</button><span>·</span><button>Delete</button></div>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-400 transition">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 font-medium">Project · Sukha</span>
+              <span class="text-gold-700 font-semibold">P2</span>
+            </div>
+            <p class="mt-2 text-[14px] font-medium leading-snug">Side product · attention OS for solo founders. 2.3K MAU in 6 months, $0 ad spend.</p>
+            <div class="mt-3 flex gap-2 text-[11px] text-ink-muted"><button>Edit</button><span>·</span><button>Delete</button></div>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-400 transition">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-medium">Work · IIT Delhi</span>
+              <span class="text-ink-muted font-semibold">P3</span>
+            </div>
+            <p class="mt-2 text-[14px] font-medium leading-snug">B.Tech · Production & Industrial Engineering. CGPA 8.4/10.</p>
+            <div class="mt-3 flex gap-2 text-[11px] text-ink-muted"><button>Edit</button><span>·</span><button>Delete</button></div>
+          </div>
+          <div class="rounded-xl border border-dashed border-ink-line bg-ink-bg p-4 flex flex-col items-center justify-center text-center hover:border-primary-400 transition">
+            <span class="text-2xl text-ink-muted">+</span>
+            <p class="mt-1 text-[13px] font-medium text-ink-soft">Add a highlight</p>
+            <p class="text-[11px] text-ink-muted">Tell us what we missed</p>
+          </div>
+        </div>
+        <!-- Actions -->
+        <div class="mt-8 flex items-center justify-between">
+          <button class="text-[13px] text-ink-soft">← Back</button>
+          <button class="rounded-lg bg-cta px-6 py-3 text-[14px] font-semibold text-white shadow-cta">Looks good — continue →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Onboarding · Preferences ===== -->
+<section id="screen-onb-prefs" data-screen="onboarding-preferences" data-pillar="onboarding" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-skin-500">SCREEN-06 · Onboarding · Preferences</span>
+    <code class="text-[11px] text-ink-muted">/onboarding/preferences</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-skin-200"></div>
+    <div class="px-8 py-10">
+      <div class="mx-auto max-w-[820px]">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-skin-500">Step 3 of 5 · optional, but sharpens matches</p>
+        <h1 class="display mt-2 text-3xl md:text-4xl font-bold tracking-tight">What are you actually looking for?</h1>
+        <p class="mt-3 text-[15px] text-ink-soft">Nothing here is required. We'll infer the rest from your profile.</p>
+
+        <!-- Shortcut box -->
+        <div class="mt-6 rounded-xl border-2 border-dashed border-primary-300 bg-primary-50 p-5">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[14px] font-semibold text-primary-700">Use my profile only</p>
+              <p class="text-[12px] text-primary-700/80">Just want us to start matching? We'll use your profile alone. You can add preferences later.</p>
+            </div>
+            <a class="text-[13px] font-semibold text-primary-700 whitespace-nowrap">I'll decide later →</a>
+          </div>
+        </div>
+
+        <!-- Form sections -->
+        <div class="mt-6 rounded-2xl border border-ink-line bg-white p-6 space-y-7">
+          <!-- Target roles -->
+          <div>
+            <label class="text-[13px] font-semibold">Target roles</label>
+            <p class="text-[12px] text-ink-muted">Multi-select. We'll match against all of them.</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-500/10 text-primary-700 px-3 py-1 text-[12px] font-medium">Senior PM · AI <button class="text-primary-700/60">×</button></span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-500/10 text-primary-700 px-3 py-1 text-[12px] font-medium">Group PM <button class="text-primary-700/60">×</button></span>
+              <input class="flex-1 min-w-[180px] border-0 outline-0 text-[13px] placeholder-ink-muted" placeholder="Type a role, press Enter" />
+            </div>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <button class="text-[11px] text-primary-700 border border-primary-200 rounded-full px-2 py-0.5">+ Principal PM</button>
+              <button class="text-[11px] text-primary-700 border border-primary-200 rounded-full px-2 py-0.5">+ Director Product</button>
+              <button class="text-[11px] text-primary-700 border border-primary-200 rounded-full px-2 py-0.5">+ Founding PM</button>
+            </div>
+          </div>
+          <!-- Location -->
+          <div>
+            <label class="text-[13px] font-semibold">Location</label>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button class="rounded-full bg-primary-500 text-white px-4 py-1.5 text-[12px] font-medium">Remote</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-4 py-1.5 text-[12px] font-medium">Hybrid</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-4 py-1.5 text-[12px] font-medium">Onsite</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-4 py-1.5 text-[12px] font-medium">No preference</button>
+            </div>
+          </div>
+          <!-- Cities -->
+          <div>
+            <label class="text-[13px] font-semibold">Cities</label>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-500/10 text-primary-700 px-3 py-1 text-[12px] font-medium">Bangalore <button class="text-primary-700/60">×</button></span>
+              <input class="flex-1 min-w-[180px] border-0 outline-0 text-[13px] placeholder-ink-muted" placeholder="e.g. Bangalore" />
+            </div>
+          </div>
+          <!-- Stage -->
+          <div>
+            <label class="text-[13px] font-semibold">Company stage</label>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button class="rounded-full bg-gold-100 text-gold-700 border border-gold-300 px-3.5 py-1.5 text-[12px] font-medium">Seed</button>
+              <button class="rounded-full bg-gold-100 text-gold-700 border border-gold-300 px-3.5 py-1.5 text-[12px] font-medium">Series A</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-3.5 py-1.5 text-[12px] font-medium">Series B</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-3.5 py-1.5 text-[12px] font-medium">Growth</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-3.5 py-1.5 text-[12px] font-medium">Late / IPO</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-3.5 py-1.5 text-[12px] font-medium">Public</button>
+              <button class="rounded-full border border-ink-line text-ink-soft px-3.5 py-1.5 text-[12px] font-medium">No pref</button>
+            </div>
+          </div>
+          <!-- Notice + Comp -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-[13px] font-semibold">Notice period</label>
+              <select class="mt-2 w-full rounded-lg border border-ink-line px-3 py-2 text-[13px]"><option>Immediate</option><option>30 days</option><option selected>60 days</option><option>90+ days</option></select>
+            </div>
+            <div>
+              <label class="text-[13px] font-semibold">Compensation range</label>
+              <p class="text-[11px] text-ink-muted">Annual CTC · ₹ lakhs · Hidden from recruiters.</p>
+              <div class="mt-2 flex items-center gap-2">
+                <input class="w-full rounded-lg border border-ink-line px-3 py-2 text-[13px]" placeholder="Min ₹L" value="32" />
+                <span class="text-ink-muted">—</span>
+                <input class="w-full rounded-lg border border-ink-line px-3 py-2 text-[13px]" placeholder="Max ₹L" value="55" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-between">
+          <button class="text-[13px] text-ink-soft">← Back</button>
+          <div class="flex items-center gap-3">
+            <button class="text-[13px] font-medium text-ink-soft">Save</button>
+            <button class="rounded-lg bg-cta px-6 py-3 text-[14px] font-semibold text-white shadow-cta">Find roles →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Onboarding · Find Roles ===== -->
+<section id="screen-onb-find" data-screen="onboarding-find" data-pillar="onboarding" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-skin-500">SCREEN-07 · Onboarding · Find Roles</span>
+    <code class="text-[11px] text-ink-muted">/onboarding/find</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · FindRolesView inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-skin-200"></div>
+    <div class="px-8 py-10">
+      <div class="mx-auto max-w-[1080px]">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-skin-500">Step 5 of 5 · let's find your top matches</p>
+        <h1 class="display mt-2 text-3xl md:text-4xl font-bold tracking-tight">Your first 12 matches, scored honestly.</h1>
+        <p class="mt-3 text-[15px] text-ink-soft">We tell you why a role fits and where the gaps are. No inflated scores.</p>
+
+        <!-- Match cards -->
+        <div class="mt-7 space-y-3">
+          <div class="rounded-xl border border-ink-line bg-white p-5 flex items-center gap-5 hover:border-primary-300 transition">
+            <div class="h-16 w-16 rounded-full border-4 border-primary-500 flex items-center justify-center text-primary-700 font-bold text-xl">92%</div>
+            <div class="flex-1">
+              <p class="text-[15px] font-semibold">Senior Product Manager · AI Platform</p>
+              <p class="text-[13px] text-ink-muted">Razorpay · Bangalore · Hybrid · ₹48-65L</p>
+              <p class="mt-1 text-[12px] text-primary-700">Strong fit · LLM tooling · 0→1 builds · payments adjacency</p>
+            </div>
+            <button class="rounded-lg bg-cta px-5 py-2.5 text-[13px] font-semibold text-white shadow-cta">Start →</button>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-5 flex items-center gap-5 hover:border-primary-300 transition">
+            <div class="h-16 w-16 rounded-full border-4 border-primary-500 flex items-center justify-center text-primary-700 font-bold text-xl">88%</div>
+            <div class="flex-1">
+              <p class="text-[15px] font-semibold">Group PM · Growth & Activation</p>
+              <p class="text-[13px] text-ink-muted">Cred · Bangalore · Onsite · ₹52-72L</p>
+              <p class="mt-1 text-[12px] text-primary-700">Strong fit · funnel diagnostics · ML-driven personalization</p>
+            </div>
+            <button class="rounded-lg bg-cta px-5 py-2.5 text-[13px] font-semibold text-white shadow-cta">Start →</button>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-5 flex items-center gap-5 hover:border-primary-300 transition">
+            <div class="h-16 w-16 rounded-full border-4 border-gold-400 flex items-center justify-center text-gold-700 font-bold text-xl">79%</div>
+            <div class="flex-1">
+              <p class="text-[15px] font-semibold">Lead PM · Insurance Distribution</p>
+              <p class="text-[13px] text-ink-muted">PolicyBazaar · Gurugram · Onsite · ₹38-52L</p>
+              <p class="mt-1 text-[12px] text-gold-700">Mixed fit · domain stretch · strong on B2C funnel patterns</p>
+            </div>
+            <button class="rounded-lg border border-ink-line px-5 py-2.5 text-[13px] font-semibold">View</button>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-5 flex items-center gap-5 hover:border-primary-300 transition opacity-90">
+            <div class="h-16 w-16 rounded-full border-4 border-ink-line flex items-center justify-center text-ink-muted font-bold text-xl">71%</div>
+            <div class="flex-1">
+              <p class="text-[15px] font-semibold">Principal PM · Marketplace</p>
+              <p class="text-[13px] text-ink-muted">Meesho · Bangalore · Hybrid · ₹60-85L</p>
+              <p class="mt-1 text-[12px] text-ink-muted">Borderline · seller-side gaps · 5-yr exp trims this 8 pts</p>
+            </div>
+            <button class="rounded-lg border border-ink-line px-5 py-2.5 text-[13px] font-semibold">View</button>
+          </div>
+        </div>
+        <p class="mt-6 text-center text-[12px] text-ink-muted">Refreshed daily · powered by Scout</p>
+
+        <div class="mt-7 flex items-center justify-between">
+          <button class="text-[13px] text-ink-soft">← Adjust preferences</button>
+          <button class="rounded-lg bg-primary-700 px-6 py-3 text-[14px] font-semibold text-white">Take me to my dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P3 · DASHBOARD CORE ========================= -->
+<div id="dashboard" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b border-ink-line pb-3">
+    <h2 class="text-2xl font-bold tracking-tight">P3 · Dashboard Core (always-on shell)</h2>
+    <span class="text-[12px] text-ink-muted">3 screens · Hub, Career, Profile/Settings</span>
+  </div>
+</div>
+
+<!-- ===== Dashboard Hub ===== -->
+<section id="screen-dash-hub" data-screen="dashboard-hub" data-pillar="dashboard" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-08 · Dashboard Hub</span>
+    <code class="text-[11px] text-ink-muted">/dashboard</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <!-- App nav (logged-in variant) -->
+    <div class="flex items-center justify-between px-8 py-4 border-b border-ink-line">
+      <div class="flex items-center gap-8">
+        <span class="text-base font-bold tracking-tight">Link<span class="text-primary-700">Right</span></span>
+        <nav class="hidden md:flex items-center gap-5 text-[13px] font-medium">
+          <a class="text-ink">Dashboard</a>
+          <a class="text-ink-soft">Scout</a>
+          <a class="text-ink-soft">Resume</a>
+          <a class="text-ink-soft">Interview</a>
+          <a class="text-ink-soft">Broadcast</a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="rounded-full bg-primary-500/10 text-primary-700 px-3 py-1 text-[11px] font-semibold">Pro</span>
+        <div class="h-8 w-8 rounded-full bg-tertiary-500 text-white text-[12px] font-bold flex items-center justify-center">SJ</div>
+      </div>
+    </div>
+    <div class="px-8 py-8 bg-ink-bg">
+      <!-- Greeting -->
+      <div>
+        <h1 class="text-[28px] font-bold tracking-tight">Good morning, Satvik. <span class="text-primary-700">5 new matches</span> today.</h1>
+        <p class="mt-1 text-[14px] text-ink-soft">It's been 2 days since you posted. <a class="text-pink-700 font-semibold">Capture today's win →</a></p>
+      </div>
+      <!-- Funnel strip -->
+      <div class="mt-6 grid grid-cols-5 rounded-xl border border-ink-line bg-white overflow-hidden">
+        <div class="px-4 py-4 border-r border-ink-line"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Matched today</p><p class="mt-1 text-2xl font-bold text-primary-700">5</p></div>
+        <div class="px-4 py-4 border-r border-ink-line"><p class="text-[11px] uppercase tracking-wide text-ink-muted">In progress</p><p class="mt-1 text-2xl font-bold text-gold-700">2</p></div>
+        <div class="px-4 py-4 border-r border-ink-line"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Applied</p><p class="mt-1 text-2xl font-bold">14</p></div>
+        <div class="px-4 py-4 border-r border-ink-line"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Interviewing</p><p class="mt-1 text-2xl font-bold text-sage-700">3</p></div>
+        <div class="px-4 py-4"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Offers</p><p class="mt-1 text-2xl font-bold">1</p></div>
+      </div>
+
+      <div class="mt-6 grid lg:grid-cols-[2fr_1fr] gap-6">
+        <!-- LEFT 8/12 -->
+        <div class="space-y-6">
+          <!-- Today's Pipeline -->
+          <div class="rounded-2xl border border-ink-line bg-white">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-ink-line">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Today's pipeline</p>
+                <h3 class="mt-0.5 text-[16px] font-semibold">5 roles, scored honestly</h3>
+              </div>
+              <button class="rounded-lg bg-primary-500 text-white text-[12px] font-semibold px-3 py-1.5">Scan now</button>
+            </div>
+            <div class="divide-y divide-ink-line">
+              <div class="flex items-center gap-4 px-5 py-3">
+                <div class="h-10 w-10 rounded-full border-2 border-primary-500 text-primary-700 text-[12px] font-bold flex items-center justify-center">92%</div>
+                <div class="flex-1"><p class="text-[14px] font-semibold">Senior PM · AI Platform</p><p class="text-[12px] text-ink-muted">Razorpay · Bangalore</p></div>
+                <button class="rounded-lg bg-cta px-4 py-2 text-[12px] font-semibold text-white shadow-cta">Start →</button>
+              </div>
+              <div class="flex items-center gap-4 px-5 py-3 bg-gold-50/40">
+                <div class="h-10 w-10 rounded-full border-2 border-primary-500 text-primary-700 text-[12px] font-bold flex items-center justify-center">88%</div>
+                <div class="flex-1"><p class="text-[14px] font-semibold">Group PM · Growth</p><p class="text-[12px] text-ink-muted">Cred · Bangalore · Resume queued</p></div>
+                <button class="rounded-lg bg-gold-400 text-gold-900 px-4 py-2 text-[12px] font-semibold">Resume →</button>
+              </div>
+              <div class="flex items-center gap-4 px-5 py-3">
+                <div class="h-10 w-10 rounded-full border-2 border-gold-400 text-gold-700 text-[12px] font-bold flex items-center justify-center">79%</div>
+                <div class="flex-1"><p class="text-[14px] font-semibold">Lead PM · Insurance</p><p class="text-[12px] text-ink-muted">PolicyBazaar · Gurugram</p></div>
+                <button class="rounded-lg border border-ink-line px-4 py-2 text-[12px] font-semibold">View</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keep going · interview prep -->
+          <div class="rounded-2xl border border-sage-200 bg-sage-50/40 p-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-sage-700 font-semibold">Keep going · Interview prep</p>
+            <h3 class="mt-1 text-[16px] font-semibold">Tailored drills for your current stage</h3>
+            <div class="mt-4 grid sm:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-sage-200 bg-white p-4">
+                <p class="text-[12px] text-sage-700 font-semibold">Behavioral · Round 1</p>
+                <p class="mt-1 text-[14px] font-medium leading-snug">"Walk me through a time you said no to a stakeholder."</p>
+                <div class="mt-3 h-1.5 rounded-full bg-sage-100 overflow-hidden"><div class="h-full bg-sage-500" style="width:60%"></div></div>
+                <button class="mt-3 text-[12px] font-semibold text-sage-700">Record →</button>
+              </div>
+              <div class="rounded-xl border border-sage-200 bg-white p-4">
+                <p class="text-[12px] text-sage-700 font-semibold">Product sense · Round 2</p>
+                <p class="mt-1 text-[14px] font-medium leading-snug">"Design Razorpay for college fee payments."</p>
+                <div class="mt-3 h-1.5 rounded-full bg-sage-100 overflow-hidden"><div class="h-full bg-sage-500" style="width:30%"></div></div>
+                <button class="mt-3 text-[12px] font-semibold text-sage-700">Record →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Broadcast pulse -->
+          <div class="rounded-2xl border border-pink-200 p-5" style="background:linear-gradient(135deg,#FFF0F3 0%, #FDF6F0 100%);">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Broadcast pulse · last 30 days</p>
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div><p class="text-[11px] text-ink-muted">Posts this month</p><p class="mt-1 text-2xl font-bold">7</p></div>
+              <div><p class="text-[11px] text-ink-muted">Reactions</p><p class="mt-1 text-2xl font-bold text-pink-700">412</p></div>
+              <div><p class="text-[11px] text-ink-muted">Profile views</p><p class="mt-1 text-2xl font-bold">1,830</p></div>
+            </div>
+            <div class="mt-4 flex items-center gap-3">
+              <button class="rounded-lg bg-pink-500 text-white px-4 py-2 text-[12px] font-semibold">Write a post</button>
+              <a class="text-[12px] font-semibold text-pink-700">View suggestions →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 4/12 sidebar -->
+        <aside class="space-y-5">
+          <!-- Profile card -->
+          <div class="rounded-2xl border border-tertiary-200 p-5" style="background:linear-gradient(160deg,#F3EEFA 0%, #FFFFFF 80%);">
+            <div class="flex items-center gap-3">
+              <div class="h-12 w-12 rounded-full bg-tertiary-500 text-white font-bold flex items-center justify-center">SJ</div>
+              <div><p class="text-[14px] font-semibold">Satvik Jain</p><p class="text-[11px] text-ink-muted">PM · IIT Delhi · 6 yrs</p></div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div><p class="text-[11px] text-ink-muted">Highlights</p><p class="text-base font-bold">23</p></div>
+              <div><p class="text-[11px] text-ink-muted">Diary</p><p class="text-base font-bold">47</p></div>
+              <div><p class="text-[11px] text-ink-muted">Companies</p><p class="text-base font-bold">12</p></div>
+            </div>
+            <a class="mt-4 block text-center text-[12px] font-semibold text-tertiary-700">Add more →</a>
+          </div>
+
+          <!-- LinkedIn nudge -->
+          <div class="rounded-2xl border border-pink-200 bg-pink-50 p-4">
+            <p class="text-[12px] font-semibold text-pink-700">LinkedIn isn't connected</p>
+            <p class="mt-1 text-[12px] text-ink-soft">Hook it up to draft posts in your voice. Nothing posts without you.</p>
+            <button class="mt-3 rounded-lg bg-pink-500 text-white px-3.5 py-1.5 text-[12px] font-semibold">Connect →</button>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="rounded-2xl border border-ink-line bg-white p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-tertiary-700 font-semibold">Suggestions</p>
+            <p class="mt-1 text-[13px] font-medium">3 post concepts from this week's diary.</p>
+            <a class="mt-3 inline-block text-[12px] font-semibold text-tertiary-700">Pick → edit → publish →</a>
+          </div>
+
+          <!-- Diary capture -->
+          <div class="rounded-2xl border border-ink-line bg-white p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Today's diary</p>
+            <textarea rows="3" class="mt-2 w-full rounded-lg border border-ink-line p-2 text-[13px]" placeholder="What shipped? What broke? What did you learn?"></textarea>
+            <button class="mt-2 w-full rounded-lg bg-primary-700 text-white py-2 text-[12px] font-semibold">Save · 30s</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Career Timeline ===== -->
+<section id="screen-career" data-screen="career-timeline" data-pillar="dashboard" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-09 · My Career</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/career</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-2xl font-bold tracking-tight">My Career</h1>
+        <p class="mt-1 text-[14px] text-ink-soft">Your career profile and highlights — the foundation for all resume generation.</p>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Career chunks</p><p class="mt-1 text-3xl font-bold text-primary-700">14</p></div>
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Highlights</p><p class="mt-1 text-3xl font-bold text-primary-700">23</p></div>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-ink-line bg-white p-6">
+          <h2 class="text-base font-semibold">Career profile</h2>
+          <p class="mt-1 text-[12px] text-ink-muted">Used to auto-fill enrichment questions and inform the resume pipeline. Minimum 200 characters.</p>
+          <textarea rows="14" class="mt-3 w-full rounded-lg border border-ink-line p-3 text-[13px] leading-relaxed" placeholder="Tell us your story...">Six years in product, mostly at the intersection of ML and consumer apps. Started at American Express on fraud-rules tooling — shipped a no-code rule editor that 4 underwriters now use daily. Then Sprinklr, where I led a small pod that built a moderation triage system across 11 social channels (cut review time 40%). On the side, built Sukha — a focus OS for solo founders. Reached 2.3K MAU in 6 months on $0 ad spend. Deeply curious about how AI can compress the loop from intent → polished artifact, which is why LinkRight exists.</textarea>
+          <div class="mt-3 flex items-center justify-between">
+            <p class="text-[11px] text-ink-muted">718 / 200 characters</p>
+            <button class="rounded-lg bg-primary-700 text-white px-5 py-2 text-[13px] font-semibold">Save profile</button>
+          </div>
+          <p class="mt-3 text-[12px] text-primary-700">✓ Profile saved — career highlights being extracted in the background</p>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-ink-line bg-white p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">Career highlights</h2>
+            <a class="text-[12px] font-semibold text-primary-700">View all 23 →</a>
+          </div>
+          <p class="mt-1 text-[12px] text-ink-muted">Atomic, retrieval-ready. Used by every resume + cover letter you generate.</p>
+          <div class="mt-4 flex items-center gap-3">
+            <button class="rounded-lg bg-tertiary-500 text-white px-4 py-2 text-[13px] font-semibold">+ Import Career Highlights</button>
+            <a class="text-[12px] text-tertiary-700">Bulk upload a JSON file →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Profile & Settings ===== -->
+<section id="screen-profile" data-screen="profile-settings" data-pillar="dashboard" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-10 · Profile & Settings</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/profile</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1000px]">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Your profile</p>
+        <h1 class="text-2xl font-bold tracking-tight mt-1">Account & settings</h1>
+
+        <!-- Identity -->
+        <div class="mt-6 rounded-2xl border border-ink-line bg-white p-6 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="h-14 w-14 rounded-full bg-primary-500 text-white text-lg font-bold flex items-center justify-center">SJ</div>
+            <div>
+              <p class="text-[15px] font-semibold">Satvik Jain</p>
+              <p class="text-[12px] text-ink-muted">satvik.jain@iitdalumni.com</p>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-medium">Pro</span>
+                <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 font-medium">23 highlights</span>
+                <span class="rounded-full bg-pink-500/10 text-pink-700 px-2 py-0.5 font-medium">47 diary entries</span>
+                <span class="rounded-full bg-gold-100 text-gold-700 px-2 py-0.5 font-medium">12 companies</span>
+              </div>
+            </div>
+          </div>
+          <button class="text-[13px] text-ink-soft">Sign out</button>
+        </div>
+
+        <!-- Bulk upload -->
+        <div class="mt-5 rounded-2xl border-2 border-tertiary-200 p-6" style="background:linear-gradient(135deg,#F3EEFA 0%, #FFFFFF 80%);">
+          <p class="text-[12px] uppercase tracking-[0.14em] text-tertiary-700 font-semibold">Bulk upload a career file</p>
+          <p class="mt-1 text-[13px] text-ink-soft">Already have everything written up? Upload a JSON file — we'll fold it into your profile and skip the click-by-click work.</p>
+          <div class="mt-3 flex items-center gap-3">
+            <button class="rounded-lg border border-tertiary-300 text-tertiary-700 bg-white px-4 py-2 text-[12px] font-semibold">↓ Download template</button>
+            <button class="rounded-lg bg-tertiary-500 text-white px-4 py-2 text-[12px] font-semibold">↑ Upload file</button>
+          </div>
+        </div>
+
+        <!-- Connected accounts -->
+        <div class="mt-5 rounded-2xl border border-ink-line bg-white">
+          <div class="px-6 py-4 border-b border-ink-line"><h3 class="text-[14px] font-semibold">Connected accounts</h3></div>
+          <div class="divide-y divide-ink-line">
+            <div class="flex items-center justify-between px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="h-9 w-9 rounded-lg bg-pink-500/10 text-pink-700 flex items-center justify-center font-bold">in</div>
+                <div><p class="text-[14px] font-semibold">LinkedIn</p><p class="text-[12px] text-ink-muted">Broadcast posts enabled · last synced 12 min ago</p></div>
+              </div>
+              <button class="rounded-lg border border-pink-200 text-pink-700 px-4 py-2 text-[12px] font-semibold">Disconnect</button>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="h-9 w-9 rounded-lg bg-ink-line/40 text-ink flex items-center justify-center font-bold">G</div>
+                <div><p class="text-[14px] font-semibold">GitHub</p><p class="text-[12px] text-ink-muted">Pull project highlights from your starred repos</p></div>
+              </div>
+              <button class="rounded-lg bg-primary-500 text-white px-4 py-2 text-[12px] font-semibold">Connect</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="mt-5 rounded-2xl border border-secondary-200 p-6" style="background:#FFF1ED;">
+          <p class="text-[12px] uppercase tracking-[0.14em] text-secondary-700 font-bold">Danger zone</p>
+          <p class="mt-1 text-[13px] text-secondary-700/90">Permanently delete your account and all data. This cannot be undone.</p>
+          <button class="mt-3 rounded-lg border border-secondary-700 text-secondary-700 bg-white px-4 py-2 text-[12px] font-semibold">Delete account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P4 · SCOUT (Pillar 1) ========================= -->
+<div id="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b-2 border-primary-500 pb-3">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-primary-700 font-bold">Pillar 1</p>
+      <h2 class="text-2xl font-bold tracking-tight">P4 · Scout — find roles worth your morning</h2>
+    </div>
+    <span class="text-[12px] text-ink-muted">5 screens · teal + pink-relational</span>
+  </div>
+</div>
+
+<!-- ===== Scout Main ===== -->
+<section id="screen-scout-main" data-screen="scout-main" data-pillar="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-11 · Scout · Find Roles</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/scout</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Pillar · Scout</p>
+            <h1 class="text-2xl font-bold tracking-tight mt-1">Find Roles</h1>
+            <p class="mt-1 text-[14px] text-ink-soft">Automatically discover jobs from companies you care about.</p>
+          </div>
+          <button class="rounded-lg bg-primary-500 text-white px-5 py-2.5 text-[13px] font-semibold">Scan now</button>
+        </div>
+
+        <!-- Cooldown banner -->
+        <div class="mt-6 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 flex items-center gap-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-primary-500 pulse-dot"></span>
+          <p class="text-[13px] text-primary-700">A scan is already running — results usually appear within 5 minutes.</p>
+        </div>
+
+        <!-- Stat grid -->
+        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Total discovered</p><p class="mt-1 text-3xl font-bold">147</p></div>
+          <div class="rounded-xl border border-primary-200 bg-primary-50/40 p-5"><p class="text-[11px] uppercase tracking-wide text-primary-700">New today</p><p class="mt-1 text-3xl font-bold text-primary-700">12</p></div>
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Saved</p><p class="mt-1 text-3xl font-bold">23</p></div>
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Applied</p><p class="mt-1 text-3xl font-bold">14</p></div>
+        </div>
+
+        <p class="mt-4 text-[12px] text-ink-muted">Last scan: 3 minutes ago · 12 companies on watchlist</p>
+
+        <!-- Quick links -->
+        <div class="mt-7 grid md:grid-cols-2 gap-4">
+          <a class="rounded-xl border border-ink-line bg-white p-5 hover:border-primary-300 transition flex items-center justify-between">
+            <div>
+              <p class="text-[14px] font-semibold">Browse Discoveries</p>
+              <p class="text-[12px] text-ink-muted">147 jobs · 12 new · 23 saved</p>
+            </div>
+            <span class="text-primary-700 font-bold">→</span>
+          </a>
+          <a class="rounded-xl border border-ink-line bg-white p-5 hover:border-primary-300 transition flex items-center justify-between">
+            <div>
+              <p class="text-[14px] font-semibold">Manage watchlist</p>
+              <p class="text-[12px] text-ink-muted">12 companies tracked</p>
+            </div>
+            <span class="text-primary-700 font-bold">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Scout Discoveries ===== -->
+<section id="screen-scout-disc" data-screen="scout-discoveries" data-pillar="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-12 · Scout · Discoveries</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/scout/discoveries</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <h1 class="text-2xl font-bold tracking-tight">Discoveries</h1>
+        <p class="mt-1 text-[13px] text-ink-soft">147 jobs discovered from your watchlist · Last scan: 3 min ago</p>
+
+        <!-- Tabs -->
+        <div class="mt-5 flex flex-wrap gap-2 text-[12px] font-medium">
+          <button class="rounded-full bg-primary-500 text-white px-4 py-1.5">All · 147</button>
+          <button class="rounded-full bg-white border border-ink-line text-ink-soft px-4 py-1.5">New · 12</button>
+          <button class="rounded-full bg-white border border-ink-line text-ink-soft px-4 py-1.5">Saved · 23</button>
+          <button class="rounded-full bg-white border border-ink-line text-ink-soft px-4 py-1.5">Applied · 14</button>
+          <button class="rounded-full bg-white border border-ink-line text-ink-soft px-4 py-1.5">Dismissed · 98</button>
+        </div>
+
+        <!-- Cards -->
+        <div class="mt-5 space-y-3">
+          <div class="rounded-xl border border-ink-line bg-white p-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-[12px]">
+                  <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">NEW</span>
+                  <span class="text-ink-muted">Posted 2h ago · Razorpay</span>
+                </div>
+                <p class="mt-2 text-[15px] font-semibold">Senior Product Manager · AI Platform</p>
+                <p class="text-[12px] text-ink-muted">Bangalore · Hybrid · ₹48-65L</p>
+              </div>
+              <div class="text-right">
+                <div class="h-12 w-12 rounded-full border-2 border-primary-500 text-primary-700 text-[13px] font-bold flex items-center justify-center">92%</div>
+              </div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="rounded-lg bg-cta text-white px-3.5 py-1.5 text-[12px] font-semibold shadow-cta">Apply with AI</button>
+              <button class="rounded-lg border border-ink-line px-3.5 py-1.5 text-[12px] font-semibold">Save</button>
+              <button class="rounded-lg border border-ink-line text-ink-muted px-3.5 py-1.5 text-[12px] font-semibold">Dismiss</button>
+            </div>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-[12px]">
+                  <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">NEW</span>
+                  <span class="text-ink-muted">Posted 5h ago · Cred</span>
+                </div>
+                <p class="mt-2 text-[15px] font-semibold">Group PM · Growth & Activation</p>
+                <p class="text-[12px] text-ink-muted">Bangalore · Onsite · ₹52-72L</p>
+              </div>
+              <div class="text-right">
+                <div class="h-12 w-12 rounded-full border-2 border-primary-500 text-primary-700 text-[13px] font-bold flex items-center justify-center">88%</div>
+              </div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="rounded-lg bg-cta text-white px-3.5 py-1.5 text-[12px] font-semibold shadow-cta">Apply with AI</button>
+              <button class="rounded-lg border border-ink-line px-3.5 py-1.5 text-[12px] font-semibold">Save</button>
+              <button class="rounded-lg border border-ink-line text-ink-muted px-3.5 py-1.5 text-[12px] font-semibold">Dismiss</button>
+            </div>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-[12px]">
+                  <span class="rounded-full bg-gold-100 text-gold-700 px-2 py-0.5 font-semibold">SAVED</span>
+                  <span class="text-ink-muted">Posted 1d ago · PolicyBazaar</span>
+                </div>
+                <p class="mt-2 text-[15px] font-semibold">Lead PM · Insurance Distribution</p>
+                <p class="text-[12px] text-ink-muted">Gurugram · Onsite · ₹38-52L</p>
+              </div>
+              <div class="text-right">
+                <div class="h-12 w-12 rounded-full border-2 border-gold-400 text-gold-700 text-[13px] font-bold flex items-center justify-center">79%</div>
+              </div>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button class="rounded-lg bg-cta text-white px-3.5 py-1.5 text-[12px] font-semibold shadow-cta">Apply with AI</button>
+              <button class="rounded-lg border border-ink-line px-3.5 py-1.5 text-[12px] font-semibold">Already saved</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state preview -->
+        <div class="mt-8 rounded-xl border-2 border-dashed border-ink-line p-8 text-center text-ink-muted">
+          <p class="text-[13px]">No more discoveries in this filter.</p>
+          <p class="mt-1 text-[12px]">Add companies to your watchlist and run a scan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Jobs Feed (Top 20) ===== -->
+<section id="screen-jobs" data-screen="jobs-feed" data-pillar="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-13 · Top 20 Matches (Apply)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/jobs</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <a class="text-[12px] text-ink-muted">← Back to dashboard</a>
+        <div class="mt-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Apply · Scout</p>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight">20 roles matched today</h1>
+            <p class="mt-1 text-[12px] text-ink-muted">3 of 5 resume slots left today</p>
+          </div>
+          <button class="rounded-lg border border-primary-300 text-primary-700 bg-white px-4 py-2 text-[13px] font-semibold">↻ Refresh</button>
+        </div>
+
+        <!-- Table -->
+        <div class="mt-6 rounded-2xl border border-ink-line bg-white overflow-hidden">
+          <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] px-5 py-3 text-[11px] uppercase tracking-wide text-ink-muted bg-ink-bg border-b border-ink-line">
+            <span>Match</span><span>Role</span><span>Company</span><span>Status</span><span class="text-right">Action</span>
+          </div>
+          <div class="divide-y divide-ink-line text-[13px]">
+            <!-- Row 1 -->
+            <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] items-center px-5 py-3.5">
+              <div class="h-11 w-11 rounded-full border-[3px] border-primary-500 text-primary-700 text-[12px] font-bold flex items-center justify-center">92%</div>
+              <span class="font-semibold">Senior PM · AI Platform</span>
+              <span class="text-ink-soft">Razorpay · Bangalore</span>
+              <span class="text-primary-700 text-[12px] font-medium">Ready to draft</span>
+              <button class="justify-self-end rounded-lg bg-cta text-white px-4 py-1.5 text-[12px] font-semibold shadow-cta">Start →</button>
+            </div>
+            <!-- Row 2 (in-progress amber) -->
+            <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] items-center px-5 py-3.5 bg-gold-50/60">
+              <div class="h-11 w-11 rounded-full border-[3px] border-primary-500 text-primary-700 text-[12px] font-bold flex items-center justify-center">88%</div>
+              <span class="font-semibold">Group PM · Growth</span>
+              <span class="text-ink-soft">Cred · Bangalore</span>
+              <span class="text-gold-700 text-[12px] font-medium">Resume queued · ~2 min</span>
+              <button class="justify-self-end rounded-lg bg-gold-400 text-gold-900 px-4 py-1.5 text-[12px] font-semibold">Resume →</button>
+            </div>
+            <!-- Row 3 -->
+            <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] items-center px-5 py-3.5">
+              <div class="h-11 w-11 rounded-full border-[3px] border-gold-400 text-gold-700 text-[12px] font-bold flex items-center justify-center">79%</div>
+              <span class="font-semibold">Lead PM · Insurance</span>
+              <span class="text-ink-soft">PolicyBazaar · Gurugram</span>
+              <span class="text-ink-muted text-[12px]">Resume ready</span>
+              <button class="justify-self-end rounded-lg border border-ink-line px-4 py-1.5 text-[12px] font-semibold">View</button>
+            </div>
+            <!-- Row 4 -->
+            <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] items-center px-5 py-3.5">
+              <div class="h-11 w-11 rounded-full border-[3px] border-ink-line text-ink-muted text-[12px] font-bold flex items-center justify-center">71%</div>
+              <span class="font-semibold">Principal PM · Marketplace</span>
+              <span class="text-ink-soft">Meesho · Bangalore</span>
+              <span class="text-ink-muted text-[12px]">Below 75% threshold</span>
+              <button class="justify-self-end rounded-lg border border-ink-line px-4 py-1.5 text-[12px] font-semibold">View</button>
+            </div>
+            <!-- Skeleton row to communicate loading state -->
+            <div class="grid grid-cols-[80px_1fr_1.2fr_1fr_120px] items-center px-5 py-3.5 animate-pulse opacity-60">
+              <div class="h-11 w-11 rounded-full bg-ink-line"></div>
+              <div class="h-3 w-40 bg-ink-line rounded"></div>
+              <div class="h-3 w-48 bg-ink-line rounded"></div>
+              <div class="h-3 w-24 bg-ink-line rounded"></div>
+              <div class="h-7 w-20 bg-ink-line rounded justify-self-end"></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-[12px] text-ink-muted">We're scoring jobs against your preferences. Auto-refreshing every 20 seconds…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Applications Kanban ===== -->
+<section id="screen-applications" data-screen="applications-kanban" data-pillar="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-14 · Applications Tracker</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/applications</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · KanbanBoard inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-primary-500"></div>
+    <div class="px-8 py-8 bg-ink-bg">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-primary-700 font-semibold">Apply · Scout</p>
+          <h1 class="text-2xl font-bold tracking-tight mt-1">Applications</h1>
+          <p class="mt-1 text-[12px] text-ink-muted">Drag cards across columns. Status syncs to Scout + Sage.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px]" placeholder="Search role or company" />
+          <button class="rounded-lg bg-primary-700 text-white px-3 py-1.5 text-[12px] font-semibold">+ Add manually</button>
+        </div>
+      </div>
+
+      <!-- Kanban -->
+      <div class="grid grid-cols-5 gap-4">
+        <!-- Col 1 -->
+        <div class="rounded-2xl bg-white border border-ink-line">
+          <div class="px-4 py-3 border-b border-ink-line flex items-center justify-between">
+            <p class="text-[12px] font-semibold">Saved <span class="text-ink-muted font-normal">· 8</span></p>
+            <span class="h-2 w-2 rounded-full bg-ink-line"></span>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="rounded-lg border border-ink-line bg-white p-3 text-[12px]"><p class="font-semibold">Senior PM · AI</p><p class="text-ink-muted">Razorpay</p></div>
+            <div class="rounded-lg border border-ink-line bg-white p-3 text-[12px]"><p class="font-semibold">GPM · Growth</p><p class="text-ink-muted">Cred</p></div>
+            <div class="rounded-lg border border-ink-line bg-white p-3 text-[12px]"><p class="font-semibold">Founding PM</p><p class="text-ink-muted">Stealth · Yc W26</p></div>
+          </div>
+        </div>
+        <!-- Col 2 -->
+        <div class="rounded-2xl bg-white border border-gold-200">
+          <div class="px-4 py-3 border-b border-gold-200 flex items-center justify-between">
+            <p class="text-[12px] font-semibold text-gold-700">Drafting <span class="text-ink-muted font-normal">· 2</span></p>
+            <span class="h-2 w-2 rounded-full bg-gold-400 pulse-dot"></span>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="rounded-lg border border-gold-200 bg-gold-50 p-3 text-[12px]"><p class="font-semibold">Lead PM · Insurance</p><p class="text-ink-muted">PolicyBazaar</p><div class="mt-2 h-1 rounded-full bg-gold-100 overflow-hidden"><div class="h-full bg-gold-500" style="width:65%"></div></div></div>
+            <div class="rounded-lg border border-gold-200 bg-gold-50 p-3 text-[12px]"><p class="font-semibold">Principal PM</p><p class="text-ink-muted">Meesho</p><div class="mt-2 h-1 rounded-full bg-gold-100 overflow-hidden"><div class="h-full bg-gold-500" style="width:30%"></div></div></div>
+          </div>
+        </div>
+        <!-- Col 3 -->
+        <div class="rounded-2xl bg-white border border-primary-200">
+          <div class="px-4 py-3 border-b border-primary-200 flex items-center justify-between">
+            <p class="text-[12px] font-semibold text-primary-700">Applied <span class="text-ink-muted font-normal">· 14</span></p>
+            <span class="h-2 w-2 rounded-full bg-primary-500"></span>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="rounded-lg border border-primary-200 bg-primary-50 p-3 text-[12px]"><p class="font-semibold">Sr PM · Payments</p><p class="text-ink-muted">PhonePe · 2d ago</p></div>
+            <div class="rounded-lg border border-primary-200 bg-primary-50 p-3 text-[12px]"><p class="font-semibold">PM II · Search</p><p class="text-ink-muted">Flipkart · 3d ago</p></div>
+            <div class="rounded-lg border border-primary-200 bg-primary-50 p-3 text-[12px]"><p class="font-semibold">Sr PM · Notifs</p><p class="text-ink-muted">Swiggy · 5d ago</p></div>
+            <p class="text-center text-[11px] text-ink-muted">+ 11 more</p>
+          </div>
+        </div>
+        <!-- Col 4 -->
+        <div class="rounded-2xl bg-white border border-sage-200">
+          <div class="px-4 py-3 border-b border-sage-200 flex items-center justify-between">
+            <p class="text-[12px] font-semibold text-sage-700">Interviewing <span class="text-ink-muted font-normal">· 3</span></p>
+            <span class="h-2 w-2 rounded-full bg-sage-500"></span>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="rounded-lg border border-sage-200 bg-sage-50 p-3 text-[12px]"><p class="font-semibold">GPM · Cards</p><p class="text-ink-muted">Slice · R2 of 4</p><a class="mt-2 inline-block text-sage-700 font-semibold">Open Sage drill →</a></div>
+            <div class="rounded-lg border border-sage-200 bg-sage-50 p-3 text-[12px]"><p class="font-semibold">Sr PM · Lending</p><p class="text-ink-muted">Jupiter · R1 done</p></div>
+            <div class="rounded-lg border border-sage-200 bg-sage-50 p-3 text-[12px]"><p class="font-semibold">PM · Marketplace</p><p class="text-ink-muted">Apna · R3 in 2d</p></div>
+          </div>
+        </div>
+        <!-- Col 5 -->
+        <div class="rounded-2xl bg-white border border-tertiary-200">
+          <div class="px-4 py-3 border-b border-tertiary-200 flex items-center justify-between">
+            <p class="text-[12px] font-semibold text-tertiary-700">Offer / closed <span class="text-ink-muted font-normal">· 1</span></p>
+            <span class="h-2 w-2 rounded-full bg-tertiary-500"></span>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="rounded-lg border border-tertiary-200 bg-tertiary-50 p-3 text-[12px]"><p class="font-semibold">Sr PM · Wallets</p><p class="text-ink-muted">Mobikwik · ₹54L offer</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Suggestions (post concepts from diary) ===== -->
+<section id="screen-suggestions" data-screen="suggestions" data-pillar="scout" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-tertiary-700">SCREEN-15 · Suggestions (Diary → Drafts)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/suggestions</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+    <span class="text-[10px] text-ink-muted">(bridge to Broadcast)</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-tertiary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">Suggestions</h1>
+            <p class="mt-1 text-[13px] text-ink-soft">Diary likhne ke baad LinkedIn post concepts yahan dikhte hain. Ek pick karo, edit karo, LinkedIn pe publish karo.</p>
+          </div>
+          <button class="rounded-lg border border-tertiary-300 text-tertiary-700 bg-white px-4 py-2 text-[13px] font-semibold">↻ Refresh</button>
+        </div>
+
+        <!-- Suggestion cards -->
+        <div class="mt-6 grid md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-tertiary-200 bg-white p-5 hover:border-tertiary-400 transition">
+            <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 text-[10px] font-semibold uppercase">Postmortem</span>
+            <p class="mt-3 text-[15px] font-bold leading-snug">Why my "obviously right" launch flopped — and what I'd do differently.</p>
+            <p class="mt-2 text-[12px] text-ink-muted">From Tuesday's diary on the Sukha v0.4 release.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-[11px] text-tertiary-700 font-semibold">3 angle variants</span>
+              <button class="text-[12px] font-semibold text-tertiary-700">Pick this →</button>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-pink-200 bg-white p-5 hover:border-pink-400 transition">
+            <span class="rounded-full bg-pink-500/10 text-pink-700 px-2 py-0.5 text-[10px] font-semibold uppercase">Hot take</span>
+            <p class="mt-3 text-[15px] font-bold leading-snug">Most "AI PM" job descriptions are still asking for ML engineers in disguise.</p>
+            <p class="mt-2 text-[12px] text-ink-muted">From Friday's diary on the Razorpay JD review.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-[11px] text-pink-700 font-semibold">2 angle variants</span>
+              <button class="text-[12px] font-semibold text-pink-700">Pick this →</button>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-primary-200 bg-white p-5 hover:border-primary-400 transition">
+            <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 text-[10px] font-semibold uppercase">Story</span>
+            <p class="mt-3 text-[15px] font-bold leading-snug">The 40-min walk that fixed our worst onboarding metric.</p>
+            <p class="mt-2 text-[12px] text-ink-muted">From Wednesday's reflection on the activation deep-dive.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-[11px] text-primary-700 font-semibold">4 angle variants</span>
+              <button class="text-[12px] font-semibold text-primary-700">Pick this →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DraftEditor modal preview -->
+        <div class="mt-8 rounded-2xl border border-ink-line bg-white shadow-lift">
+          <div class="px-5 py-4 border-b border-ink-line flex items-center justify-between">
+            <p class="text-[13px] font-semibold">Draft · "Why my obviously right launch flopped"</p>
+            <span class="text-[11px] text-ink-muted">2,148 / 3,000 characters</span>
+          </div>
+          <textarea rows="9" class="w-full px-5 py-4 text-[14px] leading-relaxed border-0 outline-0">Last month I launched a feature that was obviously the right call. Three rounds of customer interviews backed it. The mockups were lovely. Engineering shipped on time.
+
+It flopped. Adoption: 4%.
+
+Here's what the interviews didn't catch — and the question I should have asked instead.</textarea>
+          <div class="flex items-center justify-between px-5 py-4 border-t border-ink-line bg-ink-bg/50">
+            <div class="flex gap-2">
+              <button class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px] font-semibold">Save edits</button>
+              <button class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px] font-semibold">Regenerate angle</button>
+            </div>
+            <button class="rounded-lg bg-pink-500 text-white px-5 py-1.5 text-[12px] font-semibold">Publish to LinkedIn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P5 · SYNC (Pillar 2) ========================= -->
+<div id="sync" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b-2 border-tertiary-500 pb-3">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-tertiary-700 font-bold">Pillar 2</p>
+      <h2 class="text-2xl font-bold tracking-tight">P5 · Sync — every artefact, in your voice</h2>
+    </div>
+    <span class="text-[12px] text-ink-muted">4 screens · purple-creative + teal-trust</span>
+  </div>
+</div>
+
+<!-- ===== Resume New (Wizard) ===== -->
+<section id="screen-resume-new" data-screen="resume-new" data-pillar="sync" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-tertiary-700">SCREEN-16 · Resume Builder · Wizard</span>
+    <code class="text-[11px] text-ink-muted">/resume/new</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · WizardShell inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-tertiary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[880px]">
+        <!-- Wizard step bar -->
+        <div class="flex items-center gap-2 text-[11px] font-medium">
+          <span class="rounded-full bg-tertiary-500 text-white px-3 py-1">1 · Job</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-3 py-1">2 · Strategy</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-3 py-1">3 · Personal</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-3 py-1">4 · Review</span>
+          <span class="h-px flex-1 bg-ink-line"></span>
+          <span class="rounded-full bg-white border border-ink-line text-ink-muted px-3 py-1">5 · Critique</span>
+        </div>
+
+        <p class="mt-7 text-[11px] uppercase tracking-[0.18em] text-tertiary-700 font-semibold">Step 1 of 5</p>
+        <h1 class="display mt-2 text-3xl md:text-4xl font-bold tracking-tight">Paste the job you're going for.</h1>
+        <p class="mt-3 text-[15px] text-ink-soft">We'll extract requirements, score you against them, and tell you the gaps before drafting anything.</p>
+
+        <div class="mt-6 rounded-2xl border border-ink-line bg-white p-6">
+          <label class="text-[13px] font-semibold">Job title</label>
+          <input class="mt-2 w-full rounded-lg border border-ink-line px-4 py-2.5 text-[14px]" value="Senior Product Manager · AI Platform" />
+          <label class="mt-5 block text-[13px] font-semibold">Company</label>
+          <input class="mt-2 w-full rounded-lg border border-ink-line px-4 py-2.5 text-[14px]" value="Razorpay" />
+          <label class="mt-5 block text-[13px] font-semibold">Job description</label>
+          <p class="text-[12px] text-ink-muted">Paste the full JD — even the boilerplate. We strip it intelligently.</p>
+          <textarea rows="9" class="mt-2 w-full rounded-lg border border-ink-line p-3 text-[13px] leading-relaxed">About the role
+We're building Razorpay's next AI platform — the foundation for every product team in the company to ship intelligent features in days, not quarters. As Senior PM you'll own LLM tooling, RAG infra, and developer experience for ~80 engineers.
+
+You'll be responsible for...</textarea>
+          <p class="mt-2 text-[11px] text-ink-muted">Tip: paste from the LinkedIn / Naukri page directly. We deduplicate boilerplate.</p>
+        </div>
+
+        <!-- Resume base picker -->
+        <div class="mt-5 rounded-2xl border border-ink-line bg-white p-6">
+          <p class="text-[13px] font-semibold">Start from</p>
+          <div class="mt-3 grid sm:grid-cols-3 gap-3">
+            <button class="rounded-lg border-2 border-tertiary-500 bg-tertiary-50 p-4 text-left">
+              <p class="text-[13px] font-semibold text-tertiary-700">Your full profile</p>
+              <p class="text-[11px] text-ink-muted">23 highlights · 12 companies · recommended</p>
+            </button>
+            <button class="rounded-lg border border-ink-line bg-white p-4 text-left">
+              <p class="text-[13px] font-semibold">Last resume — Cred GPM</p>
+              <p class="text-[11px] text-ink-muted">Generated 4 days ago</p>
+            </button>
+            <button class="rounded-lg border border-ink-line bg-white p-4 text-left">
+              <p class="text-[13px] font-semibold">Upload a base PDF</p>
+              <p class="text-[11px] text-ink-muted">Use a hand-tuned base</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-between">
+          <button class="text-[13px] text-ink-soft">← Cancel</button>
+          <button class="rounded-lg bg-cta px-6 py-3 text-[14px] font-semibold text-white shadow-cta">Score & continue →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Resume Customize / Strategy ===== -->
+<section id="screen-customize" data-screen="resume-customize" data-pillar="sync" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-tertiary-700">SCREEN-17 · Resume Customize (Strategy + Preview)</span>
+    <code class="text-[11px] text-ink-muted">/customize/[id]</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED · shell + Phase E inferred</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-tertiary-500"></div>
+    <div class="grid grid-cols-[420px_1fr] min-h-[640px]">
+      <!-- LEFT control deck -->
+      <div class="border-r border-ink-line bg-white p-6 overflow-y-auto">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-tertiary-700 font-semibold">Customizing for</p>
+        <h2 class="mt-1 text-[18px] font-bold leading-tight">Senior PM · AI Platform<br/><span class="text-ink-muted text-[14px] font-normal">Razorpay · Bangalore</span></h2>
+
+        <!-- Score + gaps -->
+        <div class="mt-5 rounded-xl border border-tertiary-200 bg-tertiary-50/40 p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[12px] font-semibold text-tertiary-700">JD alignment</p>
+            <p class="text-2xl font-bold text-tertiary-700">87%</p>
+          </div>
+          <div class="mt-3 space-y-1.5 text-[12px]">
+            <div class="flex items-center justify-between"><span>LLM tooling · RAG</span><span class="text-primary-700 font-semibold">Strong</span></div>
+            <div class="flex items-center justify-between"><span>0→1 platform PM</span><span class="text-primary-700 font-semibold">Strong</span></div>
+            <div class="flex items-center justify-between"><span>Developer experience</span><span class="text-gold-700 font-semibold">Light</span></div>
+            <div class="flex items-center justify-between"><span>Payments domain</span><span class="text-gold-700 font-semibold">Adjacent</span></div>
+          </div>
+        </div>
+
+        <!-- Strategy review -->
+        <div class="mt-5">
+          <p class="text-[13px] font-semibold">Strategy · before drafting</p>
+          <p class="text-[11px] text-ink-muted">Outline + width + height. Approve before bullets.</p>
+          <div class="mt-3 space-y-2 text-[12px]">
+            <div class="rounded-lg border border-ink-line p-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Sprinklr · Sr PM, ML Triage</p>
+                <p class="text-ink-muted">5 bullets · target width 108-120c</p>
+              </div>
+              <span class="text-primary-700 font-semibold">✓</span>
+            </div>
+            <div class="rounded-lg border border-ink-line p-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">American Express · PM, Fraud Rules</p>
+                <p class="text-ink-muted">4 bullets · 1 needs metric</p>
+              </div>
+              <span class="text-gold-700 font-semibold">⚠</span>
+            </div>
+            <div class="rounded-lg border border-ink-line p-3 flex items-center justify-between">
+              <div>
+                <p class="font-semibold">Sukha (side project)</p>
+                <p class="text-ink-muted">2 bullets</p>
+              </div>
+              <span class="text-primary-700 font-semibold">✓</span>
+            </div>
+          </div>
+          <button class="mt-3 w-full rounded-lg border border-tertiary-300 text-tertiary-700 bg-white px-3 py-2 text-[12px] font-semibold">Edit outline</button>
+        </div>
+
+        <!-- Brand color -->
+        <div class="mt-5">
+          <p class="text-[13px] font-semibold">Brand colour <span class="text-[11px] text-ink-muted font-normal">· optional</span></p>
+          <div class="mt-2 flex items-center gap-2">
+            <button class="h-7 w-7 rounded-full ring-2 ring-offset-2 ring-tertiary-500" style="background:#02C2A8"></button>
+            <button class="h-7 w-7 rounded-full" style="background:#FF5733"></button>
+            <button class="h-7 w-7 rounded-full" style="background:#1F5F6B"></button>
+            <input class="rounded-lg border border-ink-line px-2 py-1 text-[11px] w-20" value="#02C2A8" />
+          </div>
+          <p class="mt-2 text-[11px] text-ink-muted">Razorpay's teal · used on metrics + dividers only.</p>
+        </div>
+
+        <!-- Generate -->
+        <button class="mt-7 w-full rounded-lg bg-cta text-white py-3 text-[14px] font-semibold shadow-cta">Generate resume → ~2 min</button>
+        <p class="mt-2 text-center text-[11px] text-ink-muted">1 of 5 resume slots used today</p>
+      </div>
+
+      <!-- RIGHT preview pane -->
+      <div class="bg-ink-bg p-8 flex justify-center">
+        <div class="w-full max-w-[640px] aspect-[1/1.32] bg-white shadow-lift rounded-md p-10 text-[10.5px] leading-relaxed">
+          <!-- mock resume header -->
+          <div class="flex items-baseline justify-between border-b border-ink-line pb-2">
+            <div>
+              <p class="text-[18px] font-bold tracking-tight">Satvik Jain</p>
+              <p class="text-[10px] text-ink-soft">Senior Product Manager · AI Platforms</p>
+            </div>
+            <div class="text-[9px] text-right text-ink-muted">satvik.jain@iitdalumni.com<br/>+91 99XXX XXXXX · Bangalore<br/>linkedin.com/in/satvik-jain-iitd</div>
+          </div>
+          <!-- Summary -->
+          <p class="mt-3 text-[10px]">PM with 6 yrs across ML-heavy consumer + B2B. Shipped a no-code fraud-rules editor (4 underwriters daily) and an ML triage system across <span class="font-bold" style="color:#02C2A8">11 social channels</span> that cut review time <span class="font-bold" style="color:#02C2A8">40%</span>. Built Sukha — a focus OS — to <span class="font-bold" style="color:#02C2A8">2.3K MAU in 6 months · $0 ad spend</span>.</p>
+
+          <p class="mt-3 text-[10px] font-bold uppercase tracking-wide" style="color:#02C2A8">Experience</p>
+          <div class="mt-1.5">
+            <div class="flex items-baseline justify-between"><p class="font-bold text-[10.5px]">Sprinklr · Sr Product Manager, ML Triage</p><p class="text-[9px] text-ink-muted">2023 — Present · Bangalore</p></div>
+            <ul class="mt-1 space-y-1 list-disc pl-4 text-[10px]">
+              <li>Led 4-engineer pod that shipped ML triage across <span class="font-bold" style="color:#02C2A8">11 social channels</span>; cut moderator review time <span class="font-bold" style="color:#02C2A8">40%</span>.</li>
+              <li>Designed retraining loop with weekly precision/recall gates — kept false-positive rate below <span class="font-bold" style="color:#02C2A8">3%</span> across 14 model refreshes.</li>
+              <li>Partnered with 7 enterprise customers to scope rule-set extensions; <span class="font-bold" style="color:#02C2A8">$840K ARR</span> in upsells.</li>
+            </ul>
+          </div>
+          <div class="mt-3">
+            <div class="flex items-baseline justify-between"><p class="font-bold text-[10.5px]">American Express · Product Manager, Fraud Rules</p><p class="text-[9px] text-ink-muted">2020 — 2023 · Gurugram</p></div>
+            <ul class="mt-1 space-y-1 list-disc pl-4 text-[10px]">
+              <li>Shipped no-code fraud-rules editor; <span class="font-bold" style="color:#02C2A8">4 underwriters</span> use daily, replacing 3-week dev cycles with 20-min self-serve flows.</li>
+              <li>Saved <span class="font-bold" style="color:#02C2A8">$2.3M / yr</span> in chargebacks via tiered velocity rules.</li>
+            </ul>
+          </div>
+
+          <p class="mt-3 text-[10px] font-bold uppercase tracking-wide" style="color:#02C2A8">Projects</p>
+          <ul class="mt-1 space-y-1 list-disc pl-4 text-[10px]">
+            <li><span class="font-bold">Sukha</span> · Focus OS for solo founders. <span class="font-bold" style="color:#02C2A8">2.3K MAU</span> in 6 months on $0 ad spend.</li>
+            <li><span class="font-bold">LinkRight</span> · Career OS · live at sync.linkright.in. Built solo, in 11 weeks.</li>
+          </ul>
+
+          <p class="mt-3 text-[10px] font-bold uppercase tracking-wide" style="color:#02C2A8">Skills</p>
+          <p class="text-[10px]"><span class="font-semibold">Must-have:</span> LLM tooling · RAG · prompt evals · LangChain · vector DBs (Pinecone, Weaviate)</p>
+          <p class="text-[10px]"><span class="font-semibold">Nice:</span> Python · SQL · A/B testing · Mixpanel · Figma</p>
+
+          <p class="mt-3 text-[10px] font-bold uppercase tracking-wide" style="color:#02C2A8">Education</p>
+          <p class="text-[10px]"><span class="font-bold">IIT Delhi</span> · B.Tech, Production & Industrial Eng · CGPA 8.4/10 · 2014–2018</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Cover Letters ===== -->
+<section id="screen-cover-letters" data-screen="cover-letters" data-pillar="sync" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-tertiary-700">SCREEN-18 · Cover Letters</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/cover-letters</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · CoverLettersView inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-tertiary-500"></div>
+    <div class="grid grid-cols-[320px_1fr] min-h-[600px]">
+      <!-- LEFT list -->
+      <div class="border-r border-ink-line bg-white">
+        <div class="px-5 py-4 border-b border-ink-line flex items-center justify-between">
+          <p class="text-[14px] font-semibold">Cover letters</p>
+          <button class="rounded-lg bg-tertiary-500 text-white px-3 py-1 text-[11px] font-semibold">+ New</button>
+        </div>
+        <div class="divide-y divide-ink-line">
+          <button class="w-full text-left px-5 py-3 bg-tertiary-50/40 border-l-2 border-tertiary-500">
+            <p class="text-[13px] font-semibold">Razorpay · Sr PM AI</p><p class="text-[11px] text-ink-muted">Drafted 2 min ago · 312 words</p>
+          </button>
+          <button class="w-full text-left px-5 py-3 hover:bg-ink-bg">
+            <p class="text-[13px] font-semibold">Cred · GPM Growth</p><p class="text-[11px] text-ink-muted">Sent · 4d ago · 287 words</p>
+          </button>
+          <button class="w-full text-left px-5 py-3 hover:bg-ink-bg">
+            <p class="text-[13px] font-semibold">PolicyBazaar · Lead PM</p><p class="text-[11px] text-ink-muted">Draft · 6d ago · 295 words</p>
+          </button>
+          <button class="w-full text-left px-5 py-3 hover:bg-ink-bg">
+            <p class="text-[13px] font-semibold">Slice · GPM Cards</p><p class="text-[11px] text-ink-muted">Sent · 12d ago · 268 words</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT editor -->
+      <div class="bg-ink-bg p-8">
+        <div class="rounded-2xl bg-white border border-ink-line">
+          <div class="px-6 py-4 border-b border-ink-line flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-tertiary-700 font-semibold">Cover letter · draft</p>
+              <p class="text-[15px] font-semibold mt-0.5">For: Senior PM · AI Platform @ Razorpay</p>
+            </div>
+            <div class="flex gap-2">
+              <button class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px] font-semibold">Copy</button>
+              <button class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px] font-semibold">Download .pdf</button>
+              <button class="rounded-lg bg-cta text-white px-4 py-1.5 text-[12px] font-semibold shadow-cta">Send via outreach →</button>
+            </div>
+          </div>
+          <div class="p-6 max-w-[680px]">
+            <p class="text-[13px] text-ink">Hi Akhilesh,</p>
+            <p class="mt-3 text-[13px] text-ink leading-relaxed">I've been watching Razorpay quietly become the default AI infra for Indian fintech, and the Sr PM role for the AI platform is the most interesting opening on my radar this quarter.</p>
+            <p class="mt-3 text-[13px] text-ink leading-relaxed">My last build at Sprinklr was platform-shaped: an ML triage layer that 11 social-channel teams now use without writing model code. We cut review time 40% and held false positives below 3% across 14 retrains. The hardest part wasn't the models — it was the developer experience of letting product teams ship intelligent features without a 6-week ML detour. That's the muscle the Razorpay JD seems to need.</p>
+            <p class="mt-3 text-[13px] text-ink leading-relaxed">I'm in Bangalore, ready by January, and would love a 30-minute conversation. I've attached a tailored resume.</p>
+            <p class="mt-3 text-[13px] text-ink">— Satvik</p>
+          </div>
+          <div class="px-6 py-3 border-t border-ink-line flex items-center justify-between bg-ink-bg/50">
+            <div class="flex gap-2 text-[11px]">
+              <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 font-semibold">Voice match: 91%</span>
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">JD alignment: 88%</span>
+              <span class="rounded-full bg-gold-100 text-gold-700 px-2 py-0.5 font-semibold">312 / 350 words</span>
+            </div>
+            <button class="text-[12px] font-semibold text-tertiary-700">Regenerate ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Outreach ===== -->
+<section id="screen-outreach" data-screen="outreach" data-pillar="sync" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-tertiary-700">SCREEN-19 · Outreach (DM + Email)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/outreach</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · OutreachView inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-tertiary-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.14em] text-tertiary-700 font-semibold">Sync · Outreach</p>
+          <h1 class="text-2xl font-bold tracking-tight mt-1">Reach the human, not the inbox.</h1>
+          <p class="mt-1 text-[13px] text-ink-soft">Two messages, drafted in your voice — pick a channel, edit, send.</p>
+        </div>
+
+        <!-- Target card -->
+        <div class="mt-6 rounded-xl border border-ink-line bg-white px-5 py-4 flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-tertiary-500/10 text-tertiary-700 font-bold flex items-center justify-center">AS</div>
+          <div class="flex-1">
+            <p class="text-[14px] font-semibold">Akhilesh Sharma · Director of AI Platform</p>
+            <p class="text-[12px] text-ink-muted">Razorpay · Bangalore · 1.2K followers · Active this week</p>
+          </div>
+          <a class="text-[12px] font-semibold text-tertiary-700">View on LinkedIn →</a>
+        </div>
+
+        <!-- Two channels -->
+        <div class="mt-5 grid md:grid-cols-2 gap-4">
+          <!-- LinkedIn DM -->
+          <div class="rounded-2xl border border-pink-200 bg-white">
+            <div class="px-5 py-3 border-b border-pink-200 flex items-center justify-between">
+              <p class="text-[12px] font-semibold text-pink-700">LinkedIn DM · 280 char window</p>
+              <span class="text-[11px] text-ink-muted">Voice 88%</span>
+            </div>
+            <textarea rows="6" class="w-full px-5 py-4 text-[13px] leading-relaxed border-0 outline-0">Hi Akhilesh — quick note. Saw the Sr PM AI Platform role. My last build at Sprinklr was an ML triage layer 11 product teams use today — cut review time 40%. The DX challenge in your JD is the muscle I'd be most excited to apply. Open to a 20-min chat?</textarea>
+            <div class="flex items-center justify-between px-5 py-3 border-t border-pink-200 bg-pink-50/40">
+              <span class="text-[11px] text-ink-muted">247 / 280 chars</span>
+              <button class="rounded-lg bg-pink-500 text-white px-4 py-1.5 text-[12px] font-semibold">Send DM</button>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="rounded-2xl border border-primary-200 bg-white">
+            <div class="px-5 py-3 border-b border-primary-200 flex items-center justify-between">
+              <p class="text-[12px] font-semibold text-primary-700">Recruiter email · long-form</p>
+              <span class="text-[11px] text-ink-muted">Voice 91%</span>
+            </div>
+            <div class="px-5 py-3 border-b border-primary-100"><p class="text-[12px]"><span class="font-semibold">Subject:</span> 6 yrs PM (Sprinklr, Amex) — Sr PM AI Platform</p></div>
+            <textarea rows="5" class="w-full px-5 py-4 text-[13px] leading-relaxed border-0 outline-0">Hi Akhilesh,
+
+I'm a 6-yr PM (Sprinklr, AmEx) applying for the Sr PM, AI Platform role. The DX challenge in the JD — letting product teams ship intelligent features without a 6-week ML detour — is exactly what I built at Sprinklr. Tailored resume attached.
+
+— Satvik
++91 99XXX XXXXX</textarea>
+            <div class="flex items-center justify-between px-5 py-3 border-t border-primary-200 bg-primary-50/40">
+              <div class="flex gap-2 text-[11px]">
+                <span class="rounded-full bg-white border border-ink-line text-ink-soft px-2 py-0.5">+ Attach resume.pdf</span>
+                <span class="rounded-full bg-white border border-ink-line text-ink-soft px-2 py-0.5">+ Cover letter</span>
+              </div>
+              <button class="rounded-lg bg-primary-700 text-white px-4 py-1.5 text-[12px] font-semibold">Send via Gmail</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[12px] text-ink-muted">Sent messages auto-log to Applications · status moves to "Applied".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P6 · SAGE (Pillar 3) ========================= -->
+<div id="sage" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b-2 border-sage-500 pb-3">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-sage-700 font-bold">Pillar 3</p>
+      <h2 class="text-2xl font-bold tracking-tight">P6 · Sage — walk in, knowing what you'll say</h2>
+    </div>
+    <span class="text-[12px] text-ink-muted">2 screens · sage-green "quiet-room"</span>
+  </div>
+</div>
+
+<!-- ===== Interview Prep Hub ===== -->
+<section id="screen-prep" data-screen="interview-prep" data-pillar="sage" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-sage-700">SCREEN-20 · Interview Journey Hub</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/interview-prep</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · InterviewJourneyClient inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-sage-500"></div>
+    <div class="px-10 py-12" style="background:#F9FBF6;">
+      <div class="mx-auto max-w-[1080px]">
+        <!-- Header -->
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-sage-700 font-semibold">Pillar · Sage</p>
+            <h1 class="display mt-1 text-3xl md:text-4xl font-bold tracking-tight">Three roles in flight. Twelve drills queued.</h1>
+            <p class="mt-2 text-[14px] text-ink-soft">Pulled from your wins, scored against the panel you're walking into.</p>
+          </div>
+          <button class="rounded-lg bg-sage-700 text-white px-5 py-2.5 text-[13px] font-semibold">Enter Interview Room →</button>
+        </div>
+
+        <!-- Active interviews -->
+        <div class="mt-7 space-y-4">
+          <!-- Card 1 -->
+          <div class="rounded-2xl border border-sage-200 bg-white p-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-sage-700 font-semibold">In progress · 2 of 4 rounds</p>
+                <h3 class="mt-1 text-[18px] font-bold">GPM · Cards <span class="text-ink-muted font-normal">@ Slice</span></h3>
+                <p class="text-[12px] text-ink-muted">Next round: Product Sense · 27 May, 4:00 PM</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-sage-700">Readiness</p>
+                <p class="text-3xl font-bold text-sage-700">72%</p>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-4 gap-2">
+              <div class="rounded-lg border border-sage-300 bg-sage-100 p-3 text-center"><p class="text-[10px] uppercase text-sage-700 font-bold">R1 · HR</p><p class="text-[11px] text-sage-700 mt-1">Done ✓</p></div>
+              <div class="rounded-lg border border-sage-300 bg-sage-100 p-3 text-center"><p class="text-[10px] uppercase text-sage-700 font-bold">R2 · Behavioral</p><p class="text-[11px] text-sage-700 mt-1">Done ✓</p></div>
+              <div class="rounded-lg border-2 border-sage-500 bg-white p-3 text-center"><p class="text-[10px] uppercase text-sage-700 font-bold">R3 · Product Sense</p><p class="text-[11px] text-sage-700 mt-1">3 drills queued</p></div>
+              <div class="rounded-lg border border-ink-line bg-white p-3 text-center"><p class="text-[10px] uppercase text-ink-muted font-bold">R4 · Bar raiser</p><p class="text-[11px] text-ink-muted mt-1">Locked</p></div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-[12px] text-ink-soft">3 drills · ~22 min total</p>
+              <button class="rounded-lg bg-sage-700 text-white px-4 py-2 text-[12px] font-semibold">Start R3 drill →</button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl border border-sage-200 bg-white p-6">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-sage-700 font-semibold">In progress · 1 of 3 rounds</p>
+                <h3 class="mt-1 text-[18px] font-bold">Sr PM · Lending <span class="text-ink-muted font-normal">@ Jupiter</span></h3>
+                <p class="text-[12px] text-ink-muted">Next round: System Design · 30 May, 11:00 AM</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-gold-700">Readiness</p>
+                <p class="text-3xl font-bold text-gold-700">58%</p>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-[12px] text-ink-soft">5 drills · ~38 min total · 2 are stretch</p>
+              <button class="rounded-lg bg-sage-700 text-white px-4 py-2 text-[12px] font-semibold">Start R2 drill →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drill library teaser -->
+        <div class="mt-8 rounded-2xl border border-sage-200 bg-white p-6">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-sage-700 font-semibold">Drill library · 40+ types</p>
+          <h3 class="mt-1 text-[16px] font-bold">All pulled from wins you've actually shipped.</h3>
+          <div class="mt-4 grid sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-[12px]">
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Behavioral · STAR</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Product sense</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">System design (PM)</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Estimation</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Tradeoff &amp; prioritization</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Bar-raiser story</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">Metric drill-down</span>
+            <span class="rounded-full border border-sage-200 text-sage-700 px-3 py-1">A/B critique</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Sage Coach (Voice Mock) ===== -->
+<section id="screen-coach" data-screen="sage-coach" data-pillar="sage" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-sage-700">SCREEN-21 · Voice Coach (Quiet Room)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/interview-prep/coach</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+    <span class="text-[10px] text-ink-muted">flagship Sage moment</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-sage-700"></div>
+    <div class="relative min-h-[660px]" style="background:linear-gradient(180deg,#F9FBF6 0%, #F3F6EA 100%);">
+      <!-- Fixed header -->
+      <div class="flex items-center justify-between px-8 py-4">
+        <button class="text-[12px] text-sage-700 font-semibold">← Back to Hub</button>
+        <span class="rounded-full bg-white border border-sage-200 px-3 py-1 text-[11px] font-semibold text-sage-700 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-sage-500"></span>Quiet Room
+        </span>
+      </div>
+
+      <!-- Centered avatar + state -->
+      <div class="flex flex-col items-center text-center pt-8 pb-10">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-sage-700 font-semibold">Behavioral · Round 2 of 4</p>
+        <h1 class="display mt-2 text-3xl font-bold text-sage-900">GPM · Cards @ Slice</h1>
+
+        <!-- Avatar sphere — listening state -->
+        <div class="mt-9 relative">
+          <div class="h-36 w-36 rounded-full bg-white shadow-lift flex items-center justify-center" style="box-shadow:0 0 0 8px rgba(254,202,202,.6), 0 24px 60px -12px rgba(74,93,50,.25);">
+            <!-- listening: animated bars -->
+            <div class="flex items-end gap-1.5">
+              <span class="w-1.5 bg-sage-700 rounded-full" style="height:14px"></span>
+              <span class="w-1.5 bg-sage-700 rounded-full" style="height:32px"></span>
+              <span class="w-1.5 bg-sage-700 rounded-full" style="height:20px"></span>
+              <span class="w-1.5 bg-sage-700 rounded-full" style="height:38px"></span>
+              <span class="w-1.5 bg-sage-700 rounded-full" style="height:22px"></span>
+            </div>
+          </div>
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-red-500 text-white text-[10px] font-bold px-2 py-0.5">LIVE</span>
+        </div>
+
+        <p class="mt-5 text-[14px] font-semibold text-sage-900">Listening…</p>
+        <p class="mt-1 text-[12px] text-sage-700/80">Recording active · release the button to submit</p>
+
+        <!-- Hold-to-record button -->
+        <button class="mt-8 h-24 w-24 rounded-full bg-red-500 text-white flex items-center justify-center shadow-lift" style="box-shadow:0 0 0 12px rgba(254,202,202,.4), 0 18px 40px -8px rgba(220,38,38,.4);">
+          <span class="h-7 w-7 rounded bg-white"></span>
+        </button>
+        <p class="mt-3 text-[11px] text-sage-700/70">Hold to answer · Release to submit</p>
+      </div>
+
+      <!-- Transcript bubbles -->
+      <div class="mx-auto max-w-[640px] px-6 pb-12 space-y-3">
+        <div class="flex justify-start">
+          <div class="rounded-3xl rounded-tl-md bg-white border border-sage-200 px-4 py-3 max-w-[80%] shadow-soft">
+            <p class="text-[10px] uppercase tracking-wide text-sage-700 font-bold">Interviewer</p>
+            <p class="mt-1 text-[13px] leading-relaxed">Walk me through a time you said no to a senior stakeholder. What was at stake, and how did you frame the tradeoff?</p>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <div class="rounded-3xl rounded-tr-md bg-sage-700 text-white px-4 py-3 max-w-[80%] shadow-soft">
+            <p class="text-[10px] uppercase tracking-wide text-sage-100 font-bold">You</p>
+            <p class="mt-1 text-[13px] leading-relaxed">In Q2 last year, our VP wanted us to ship the rules editor as a no-code GUI for compliance partners — basically a third user persona. The team was already shipping for underwriters and analysts. I pushed back…</p>
+          </div>
+        </div>
+        <div class="flex justify-start">
+          <div class="rounded-3xl rounded-tl-md bg-white border border-sage-200 px-4 py-3 max-w-[80%] shadow-soft">
+            <p class="text-[10px] uppercase tracking-wide text-gold-700 font-bold flex items-center gap-1">Coach · STAR check
+              <span class="rounded-full bg-gold-100 text-gold-700 px-1.5 py-0.5 text-[9px]">analyzing</span>
+            </p>
+            <p class="mt-1 text-[13px] leading-relaxed">Strong Situation + Task. Action is starting well — let's make the tradeoff explicit. <span class="font-semibold text-sage-700">What did you give up by saying no, and what would have happened if you said yes?</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= P7 · BROADCAST (Pillar 4) ========================= -->
+<div id="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16">
+  <div class="flex items-baseline justify-between border-b-2 border-pink-500 pb-3">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.18em] text-pink-700 font-bold">Pillar 4</p>
+      <h2 class="text-2xl font-bold tracking-tight">P7 · Broadcast — show up consistently, without the grind</h2>
+    </div>
+    <span class="text-[12px] text-ink-muted">5 screens · pink + skin-tone trust</span>
+  </div>
+</div>
+
+<!-- ===== Broadcast Main (Insights Browser) ===== -->
+<section id="screen-bc-main" data-screen="broadcast-main" data-pillar="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-8">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700">SCREEN-22 · Broadcast · Insights Browser</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/broadcast</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · BroadcastInsightsBrowser inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-pink-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Pillar · Broadcast</p>
+            <h1 class="display mt-1 text-3xl md:text-4xl font-bold tracking-tight">7 posts this month. 412 reactions. 1,830 profile views.</h1>
+            <p class="mt-2 text-[14px] text-ink-soft">Pulled from 47 diary entries since you started. Pick what's worth shipping.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="rounded-lg border border-pink-300 text-pink-700 bg-white px-4 py-2 text-[12px] font-semibold">Filter · all topics</button>
+            <button class="rounded-lg bg-pink-500 text-white px-4 py-2 text-[12px] font-semibold">+ Compose new</button>
+          </div>
+        </div>
+
+        <!-- 30-day pulse strip -->
+        <div class="mt-7 grid grid-cols-3 gap-3">
+          <div class="rounded-xl border border-pink-200 p-4" style="background:linear-gradient(135deg,#FFF0F3,#FDF6F0);">
+            <p class="text-[11px] uppercase tracking-wide text-pink-700">Posts shipped · 30d</p>
+            <p class="mt-1 text-3xl font-bold text-pink-700">7</p>
+            <p class="text-[11px] text-ink-soft">+3 vs prior 30d</p>
+          </div>
+          <div class="rounded-xl border border-pink-200 p-4 bg-white">
+            <p class="text-[11px] uppercase tracking-wide text-ink-muted">Reactions</p>
+            <p class="mt-1 text-3xl font-bold">412</p>
+            <p class="text-[11px] text-primary-700">↑ 38% wow</p>
+          </div>
+          <div class="rounded-xl border border-pink-200 p-4 bg-white">
+            <p class="text-[11px] uppercase tracking-wide text-ink-muted">Profile views</p>
+            <p class="mt-1 text-3xl font-bold">1,830</p>
+            <p class="text-[11px] text-tertiary-700">3 recruiter visits this week</p>
+          </div>
+        </div>
+
+        <!-- Insights feed -->
+        <div class="mt-7">
+          <p class="text-[12px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Concepts ready to ship · 5</p>
+          <div class="mt-3 grid md:grid-cols-2 gap-4">
+            <article class="rounded-2xl border border-pink-200 bg-white p-5">
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="rounded-full bg-pink-500/10 text-pink-700 px-2 py-0.5 font-semibold uppercase">Hot take</span>
+                <span class="text-ink-muted">Voice match 92%</span>
+              </div>
+              <p class="mt-3 text-[15px] font-bold leading-snug">Most "AI PM" job descriptions are still asking for ML engineers in disguise.</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Drawn from your Razorpay JD review on Friday. 280 words · estimated 4-min read.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[11px] text-ink-soft">Best time: Tue 9:15 AM</span>
+                <button class="rounded-lg bg-pink-500 text-white px-4 py-1.5 text-[12px] font-semibold">Open in compose →</button>
+              </div>
+            </article>
+            <article class="rounded-2xl border border-tertiary-200 bg-white p-5">
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 font-semibold uppercase">Postmortem</span>
+                <span class="text-ink-muted">Voice match 89%</span>
+              </div>
+              <p class="mt-3 text-[15px] font-bold leading-snug">Why my "obviously right" launch flopped — and what I'd do differently.</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Drawn from Tuesday's diary on the Sukha v0.4 release. 312 words.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[11px] text-ink-soft">Best time: Thu 11:00 AM</span>
+                <button class="rounded-lg bg-tertiary-500 text-white px-4 py-1.5 text-[12px] font-semibold">Open in compose →</button>
+              </div>
+            </article>
+            <article class="rounded-2xl border border-primary-200 bg-white p-5">
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold uppercase">Story</span>
+                <span class="text-ink-muted">Voice match 91%</span>
+              </div>
+              <p class="mt-3 text-[15px] font-bold leading-snug">The 40-min walk that fixed our worst onboarding metric.</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Drawn from Wed reflection on the activation deep-dive. 264 words.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[11px] text-ink-soft">Best time: Mon 8:30 AM</span>
+                <button class="rounded-lg bg-primary-700 text-white px-4 py-1.5 text-[12px] font-semibold">Open in compose →</button>
+              </div>
+            </article>
+            <article class="rounded-2xl border border-gold-200 bg-white p-5">
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="rounded-full bg-gold-100 text-gold-700 px-2 py-0.5 font-semibold uppercase">Lesson</span>
+                <span class="text-ink-muted">Voice match 86%</span>
+              </div>
+              <p class="mt-3 text-[15px] font-bold leading-snug">3 prioritization frameworks I stopped using — and the one I kept.</p>
+              <p class="mt-2 text-[12px] text-ink-muted">From Sunday's roadmap retrospective. 247 words.</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-[11px] text-ink-soft">Best time: Sat 7:00 AM</span>
+                <button class="rounded-lg bg-gold-500 text-white px-4 py-1.5 text-[12px] font-semibold">Open in compose →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Broadcast Compose ===== -->
+<section id="screen-bc-compose" data-screen="broadcast-compose" data-pillar="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700">SCREEN-23 · Broadcast · Compose</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/broadcast/compose</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · BroadcastCompose inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-pink-500"></div>
+    <div class="grid grid-cols-[1fr_360px] min-h-[640px]">
+      <!-- LEFT editor -->
+      <div class="bg-white">
+        <div class="px-6 py-4 border-b border-ink-line flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Composing · hot take</p>
+            <p class="text-[15px] font-semibold mt-0.5">Most "AI PM" JDs are still asking for ML engineers in disguise.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-ink-line px-3 py-1.5 text-[12px] font-semibold">Save draft</button>
+            <button class="rounded-lg border border-pink-300 text-pink-700 bg-white px-3 py-1.5 text-[12px] font-semibold">Schedule</button>
+            <button class="rounded-lg bg-pink-500 text-white px-4 py-1.5 text-[12px] font-semibold">Publish now</button>
+          </div>
+        </div>
+        <textarea rows="22" class="w-full px-6 py-5 text-[14px] leading-relaxed border-0 outline-0">Hot take from a week of reviewing AI-PM JDs:
+
+Most of these roles aren't actually for PMs.
+
+They're for ML engineers who happen to know how to write a PRD.
+
+The dead giveaway: requirements like "deep familiarity with transformer architectures" or "ability to fine-tune LLMs end-to-end."
+
+That's an MLE. Call them an MLE. Pay them MLE money.
+
+A real AI-PM role looks like this:
+→ Owns the eval framework, not the model
+→ Decides which problem deserves a model vs a heuristic
+→ Builds the developer experience for product teams who want to ship intelligent features without a 6-week ML detour
+→ Is ruthless about latency, cost-per-call, and the failure modes nobody talks about
+
+If your AI-PM JD doesn't mention evals, latency, or cost — you're hiring the wrong shape of person.
+
+What am I missing?</textarea>
+      </div>
+      <!-- RIGHT side panel -->
+      <aside class="border-l border-ink-line bg-ink-bg p-5 overflow-y-auto">
+        <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-semibold">LinkedIn preview</p>
+        <div class="mt-3 rounded-xl border border-ink-line bg-white p-4 text-[12px] leading-relaxed">
+          <div class="flex items-center gap-2.5">
+            <div class="h-9 w-9 rounded-full bg-tertiary-500 text-white text-[11px] font-bold flex items-center justify-center">SJ</div>
+            <div><p class="font-semibold">Satvik Jain</p><p class="text-[10px] text-ink-muted">PM · IIT Delhi · Just now</p></div>
+          </div>
+          <p class="mt-3 line-clamp-6">Hot take from a week of reviewing AI-PM JDs: Most of these roles aren't actually for PMs. They're for ML engineers who happen to know how to write a PRD…</p>
+          <p class="text-[10px] text-pink-700 mt-2 font-semibold">…see more</p>
+          <div class="mt-3 flex items-center justify-between border-t border-ink-line pt-2 text-[10px] text-ink-muted">
+            <span>👍 ❤ 🎯</span><span>Comment · Repost · Send</span>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-pink-200 bg-pink-50/40 p-4">
+          <p class="text-[11px] uppercase tracking-wide text-pink-700 font-bold">Voice & truth check</p>
+          <ul class="mt-2 space-y-1.5 text-[12px]">
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Voice match: 92% (very you)</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>All 4 examples grounded in your diary</li>
+            <li class="flex gap-2"><span class="text-gold-700">⚠</span>"Pay them MLE money" — sharp; soften?</li>
+            <li class="flex gap-2"><span class="text-primary-700">✓</span>Question hook at end · drives comments</li>
+          </ul>
+        </div>
+
+        <div class="mt-5">
+          <p class="text-[12px] font-semibold">Schedule for</p>
+          <div class="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+            <button class="rounded-lg border border-pink-300 bg-white text-pink-700 px-3 py-2 font-semibold">Tue 9:15 AM <span class="block text-[10px] text-ink-muted">recommended</span></button>
+            <button class="rounded-lg border border-ink-line bg-white px-3 py-2">Pick custom…</button>
+          </div>
+          <p class="mt-2 text-[11px] text-ink-muted">Recommendation based on when your audience is most active.</p>
+        </div>
+
+        <p class="mt-5 text-[11px] text-ink-muted">3,000-character LinkedIn limit · 187 / 3,000 used</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Broadcast Connect LinkedIn ===== -->
+<section id="screen-bc-connect" data-screen="broadcast-connect" data-pillar="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700">SCREEN-24 · Broadcast · Connect LinkedIn (trust)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/broadcast/connect</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-pink-500"></div>
+    <div class="px-10 py-14" style="background:#FDF6F0;">
+      <div class="mx-auto max-w-[720px] text-center">
+        <div class="mx-auto h-16 w-16 rounded-2xl bg-pink-500/10 text-pink-700 flex items-center justify-center text-2xl font-bold">in</div>
+        <p class="mt-5 text-[11px] uppercase tracking-[0.18em] text-pink-700 font-semibold">Broadcast</p>
+        <h1 class="display mt-2 text-3xl md:text-[34px] font-bold tracking-tight leading-tight">Connect LinkedIn to draft posts from your actual wins.</h1>
+        <p class="mt-3 text-[15px] text-ink-soft">We pull from your diary and profile. Nothing goes live without you clicking Send. You stay in control.</p>
+
+        <!-- Will / Won't grid -->
+        <div class="mt-8 grid md:grid-cols-2 gap-4 text-left">
+          <div class="rounded-2xl border border-skin-200 p-5" style="background:#FDF6F0;">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-bold">We will</p>
+            <ul class="mt-3 space-y-2 text-[13px]">
+              <li class="flex gap-2"><span class="text-primary-700 font-bold">✓</span>Draft posts from your own wins, in your voice.</li>
+              <li class="flex gap-2"><span class="text-primary-700 font-bold">✓</span>Let you edit every word before it ships.</li>
+              <li class="flex gap-2"><span class="text-primary-700 font-bold">✓</span>Post only when you schedule it yourself.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-skin-200 p-5" style="background:#FDF6F0;">
+            <p class="text-[11px] uppercase tracking-[0.14em] font-bold" style="color:#B3341C">We will NOT</p>
+            <ul class="mt-3 space-y-2 text-[13px]">
+              <li class="flex gap-2"><span style="color:#B3341C" class="font-bold">✗</span>Auto-post anything without your click.</li>
+              <li class="flex gap-2"><span style="color:#B3341C" class="font-bold">✗</span>Read your DMs or private messages.</li>
+              <li class="flex gap-2"><span style="color:#B3341C" class="font-bold">✗</span>Spam your connections with invites.</li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="mt-8 inline-flex items-center gap-2 rounded-lg bg-pink-500 text-white px-7 py-3.5 text-[14px] font-semibold shadow-cta">Connect LinkedIn</button>
+        <p class="mt-3 text-[11px] text-ink-muted">Opens LinkedIn in a popup · takes 20 seconds · revoke anytime from LinkedIn settings.</p>
+        <p class="mt-2 text-[11px]"><a class="text-pink-700 font-semibold underline">Why does LinkRight need LinkedIn?</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Broadcast Schedule & Tracker ===== -->
+<section id="screen-bc-schedule" data-screen="broadcast-schedule" data-pillar="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-pink-700">SCREEN-25 · Broadcast · Schedule & Tracker</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/broadcast/schedule</code>
+    <span class="approx-badge px-2 py-0.5 rounded-full text-[10px] font-medium">APPROX · BroadcastScheduleTracker inner not read</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-pink-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1100px]">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Broadcast · Schedule</p>
+            <h1 class="text-2xl font-bold tracking-tight mt-1">3 queued · 7 shipped · 412 reactions</h1>
+            <p class="mt-1 text-[13px] text-ink-soft">Your next 7 days at a glance.</p>
+          </div>
+          <button class="rounded-lg bg-pink-500 text-white px-4 py-2 text-[13px] font-semibold">+ New post</button>
+        </div>
+
+        <!-- 7-day strip -->
+        <div class="mt-6 grid grid-cols-7 gap-2 text-center text-[11px]">
+          <div class="rounded-lg border border-pink-200 bg-pink-50 p-2"><p class="font-bold text-pink-700">Tue 28</p><p class="text-[10px] text-pink-700/80 mt-1">9:15 AM</p><p class="text-[10px] mt-1 truncate">"Most AI PM JDs…"</p></div>
+          <div class="rounded-lg border border-ink-line bg-white p-2 opacity-60"><p class="font-bold">Wed 29</p><p class="text-[10px] text-ink-muted">—</p></div>
+          <div class="rounded-lg border border-tertiary-200 bg-tertiary-50/40 p-2"><p class="font-bold text-tertiary-700">Thu 30</p><p class="text-[10px] text-tertiary-700/80 mt-1">11:00 AM</p><p class="text-[10px] mt-1 truncate">"Why my launch flopped"</p></div>
+          <div class="rounded-lg border border-ink-line bg-white p-2 opacity-60"><p class="font-bold">Fri 31</p><p class="text-[10px] text-ink-muted">—</p></div>
+          <div class="rounded-lg border border-ink-line bg-white p-2 opacity-60"><p class="font-bold">Sat 1</p><p class="text-[10px] text-ink-muted">—</p></div>
+          <div class="rounded-lg border border-ink-line bg-white p-2 opacity-60"><p class="font-bold">Sun 2</p><p class="text-[10px] text-ink-muted">—</p></div>
+          <div class="rounded-lg border border-primary-200 bg-primary-50/40 p-2"><p class="font-bold text-primary-700">Mon 3</p><p class="text-[10px] text-primary-700/80 mt-1">8:30 AM</p><p class="text-[10px] mt-1 truncate">"40-min walk fix"</p></div>
+        </div>
+
+        <!-- Posted history -->
+        <p class="mt-8 text-[12px] uppercase tracking-[0.14em] text-pink-700 font-semibold">Recently shipped</p>
+        <div class="mt-3 rounded-2xl border border-ink-line bg-white overflow-hidden">
+          <div class="grid grid-cols-[1fr_120px_120px_120px_140px] px-5 py-3 text-[11px] uppercase tracking-wide text-ink-muted bg-ink-bg border-b border-ink-line">
+            <span>Post</span><span class="text-right">Reactions</span><span class="text-right">Comments</span><span class="text-right">Reposts</span><span class="text-right">Profile views</span>
+          </div>
+          <div class="divide-y divide-ink-line text-[12px]">
+            <div class="grid grid-cols-[1fr_120px_120px_120px_140px] px-5 py-3 items-center"><span class="font-medium truncate">"3 prioritization frameworks I stopped using…"</span><span class="text-right">87</span><span class="text-right">12</span><span class="text-right">6</span><span class="text-right text-tertiary-700 font-semibold">214</span></div>
+            <div class="grid grid-cols-[1fr_120px_120px_120px_140px] px-5 py-3 items-center"><span class="font-medium truncate">"The metric that finally moved activation"</span><span class="text-right">142</span><span class="text-right">23</span><span class="text-right">11</span><span class="text-right text-tertiary-700 font-semibold">389</span></div>
+            <div class="grid grid-cols-[1fr_120px_120px_120px_140px] px-5 py-3 items-center"><span class="font-medium truncate">"What I copy from every product I love"</span><span class="text-right">68</span><span class="text-right">7</span><span class="text-right">4</span><span class="text-right text-tertiary-700 font-semibold">147</span></div>
+            <div class="grid grid-cols-[1fr_120px_120px_120px_140px] px-5 py-3 items-center"><span class="font-medium truncate">"On saying no to your favourite feature"</span><span class="text-right">115</span><span class="text-right">19</span><span class="text-right">8</span><span class="text-right text-tertiary-700 font-semibold">298</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Nuggets (Career Highlights Library) ===== -->
+<section id="screen-nuggets" data-screen="nuggets" data-pillar="broadcast" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-12 pb-24">
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">SCREEN-26 · Nuggets (Career Highlights Library)</span>
+    <code class="text-[11px] text-ink-muted">/dashboard/nuggets</code>
+    <span class="verified-badge px-2 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span>
+    <span class="text-[10px] text-ink-muted">(memory layer · feeds all 4 pillars)</span>
+  </div>
+  <div class="screen-frame">
+    <div class="pillar-bar bg-gradient-to-r from-primary-500 via-tertiary-500 to-pink-500"></div>
+    <div class="px-10 py-10">
+      <div class="mx-auto max-w-[1180px]">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-tertiary-700">Memory layer · all pillars</p>
+            <h1 class="text-2xl font-bold tracking-tight mt-1">Career Highlights</h1>
+            <p class="mt-1 text-[13px] text-ink-soft">Analytics and management for your career highlights library.</p>
+          </div>
+          <button class="rounded-lg bg-tertiary-500 text-white px-4 py-2 text-[13px] font-semibold">+ Import Career Highlights</button>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-ink-line bg-white p-5"><p class="text-[11px] uppercase tracking-wide text-ink-muted">Total highlights</p><p class="mt-1 text-3xl font-bold">23</p></div>
+          <div class="rounded-xl border border-primary-200 bg-primary-50/40 p-5"><p class="text-[11px] uppercase tracking-wide text-primary-700">Embedded</p><p class="mt-1 text-3xl font-bold text-primary-700">21<span class="text-sm font-normal text-ink-muted">/23 · 91%</span></p></div>
+          <div class="rounded-xl border border-tertiary-200 bg-tertiary-50/40 p-5"><p class="text-[11px] uppercase tracking-wide text-tertiary-700">Retrieval-ready</p><p class="mt-1 text-3xl font-bold text-tertiary-700">19</p></div>
+          <div class="rounded-xl border border-gold-200 bg-gold-50/40 p-5"><p class="text-[11px] uppercase tracking-wide text-gold-700">Readiness score</p><p class="mt-1 text-3xl font-bold text-gold-700">82%</p></div>
+        </div>
+
+        <!-- Gaps + Readiness side-by-side -->
+        <div class="mt-5 grid md:grid-cols-2 gap-5">
+          <div class="rounded-2xl border border-ink-line bg-white p-5">
+            <p class="text-[12px] font-semibold">Data gaps · 8 issues</p>
+            <p class="text-[11px] text-ink-muted">Issues that reduce retrieval readiness</p>
+            <ul class="mt-3 space-y-2 text-[12px]">
+              <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-secondary-500"></span>Missing metric · Cred GPM bullet 3</span><a class="text-primary-700 font-semibold">Fix →</a></li>
+              <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-secondary-500"></span>No timeframe · Sukha launch bullet</span><a class="text-primary-700 font-semibold">Fix →</a></li>
+              <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-gold-500"></span>Vague verb · "helped" in 3 bullets</span><a class="text-primary-700 font-semibold">Fix →</a></li>
+              <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-gold-500"></span>Acronym not expanded · "PRD"</span><a class="text-primary-700 font-semibold">Fix →</a></li>
+              <li class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-ink-muted"></span>4 lower-severity items</span><a class="text-ink-muted">View →</a></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-ink-line bg-white p-5">
+            <p class="text-[12px] font-semibold">Readiness by section</p>
+            <p class="text-[11px] text-ink-muted">% of highlights ready for retrieval per section</p>
+            <div class="mt-4 space-y-3">
+              <div><div class="flex items-center justify-between text-[11px]"><span>Work experience · 14</span><span class="text-primary-700 font-semibold">93%</span></div><div class="mt-1 h-1.5 rounded-full bg-ink-line/40 overflow-hidden"><div class="h-full bg-primary-500" style="width:93%"></div></div></div>
+              <div><div class="flex items-center justify-between text-[11px]"><span>Projects · 5</span><span class="text-primary-700 font-semibold">80%</span></div><div class="mt-1 h-1.5 rounded-full bg-ink-line/40 overflow-hidden"><div class="h-full bg-primary-500" style="width:80%"></div></div></div>
+              <div><div class="flex items-center justify-between text-[11px]"><span>Skills · 4</span><span class="text-gold-700 font-semibold">62%</span></div><div class="mt-1 h-1.5 rounded-full bg-ink-line/40 overflow-hidden"><div class="h-full bg-gold-500" style="width:62%"></div></div></div>
+              <div><div class="flex items-center justify-between text-[11px]"><span>Education · 1</span><span class="text-secondary-700 font-semibold">40%</span></div><div class="mt-1 h-1.5 rounded-full bg-ink-line/40 overflow-hidden"><div class="h-full bg-secondary-500" style="width:40%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter bar + nuggets grid -->
+        <div class="mt-7 rounded-xl border border-ink-line bg-white px-4 py-3 flex flex-wrap items-center gap-2 text-[12px]">
+          <select class="rounded-lg border border-ink-line px-3 py-1.5"><option>All sections</option></select>
+          <select class="rounded-lg border border-ink-line px-3 py-1.5"><option>All companies</option></select>
+          <select class="rounded-lg border border-ink-line px-3 py-1.5"><option>Importance · all</option></select>
+          <select class="rounded-lg border border-ink-line px-3 py-1.5"><option>Readiness · all</option></select>
+          <input class="flex-1 min-w-[180px] rounded-lg border border-ink-line px-3 py-1.5" placeholder="Search highlights" />
+          <label class="flex items-center gap-1.5 text-ink-soft"><input type="checkbox" class="rounded" /> Show personal highlights</label>
+        </div>
+
+        <div class="mt-4 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-300 transition relative">
+            <button class="absolute top-3 right-3 text-ink-muted hover:text-secondary-700 text-[12px]">×</button>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">Work</span>
+              <span class="text-ink-muted">Sprinklr · 2024</span>
+              <span class="text-pink-700 font-semibold ml-auto">P0 · Essential</span>
+            </div>
+            <p class="mt-2 text-[13px] font-medium leading-snug">Built ML triage that cut moderator review time 40% across 11 social channels.</p>
+            <p class="mt-2 text-[10px] text-primary-700">✓ Embedded · used 14× in resumes · 3× in cover letters</p>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-300 transition relative">
+            <button class="absolute top-3 right-3 text-ink-muted hover:text-secondary-700 text-[12px]">×</button>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">Work</span>
+              <span class="text-ink-muted">Amex · 2022</span>
+              <span class="text-secondary-700 font-semibold ml-auto">P1 · Strong</span>
+            </div>
+            <p class="mt-2 text-[13px] font-medium leading-snug">Saved $2.3M / yr in chargebacks via tiered velocity rules.</p>
+            <p class="mt-2 text-[10px] text-primary-700">✓ Embedded · used 9× in resumes</p>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-300 transition relative">
+            <button class="absolute top-3 right-3 text-ink-muted hover:text-secondary-700 text-[12px]">×</button>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="rounded-full bg-tertiary-500/10 text-tertiary-700 px-2 py-0.5 font-semibold">Project</span>
+              <span class="text-ink-muted">Sukha · 2025</span>
+              <span class="text-gold-700 font-semibold ml-auto">P2 · Useful</span>
+            </div>
+            <p class="mt-2 text-[13px] font-medium leading-snug">Sukha · focus OS for solo founders. 2.3K MAU in 6 months on $0 ad spend.</p>
+            <p class="mt-2 text-[10px] text-gold-700">⚠ Embedding queued · last seen 2d ago</p>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-300 transition relative">
+            <button class="absolute top-3 right-3 text-ink-muted hover:text-secondary-700 text-[12px]">×</button>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="rounded-full bg-pink-500/10 text-pink-700 px-2 py-0.5 font-semibold">Diary</span>
+              <span class="text-ink-muted">2026-04 · personal</span>
+              <span class="text-ink-muted font-semibold ml-auto">P3 · Context</span>
+            </div>
+            <p class="mt-2 text-[13px] font-medium leading-snug">Reframed our roadmap around 3 user verbs · cut backlog 38%.</p>
+            <p class="mt-2 text-[10px] text-primary-700">✓ Embedded · seeds Broadcast post #4</p>
+          </div>
+          <div class="rounded-xl border border-ink-line bg-white p-4 hover:border-primary-300 transition relative">
+            <button class="absolute top-3 right-3 text-ink-muted hover:text-secondary-700 text-[12px]">×</button>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="rounded-full bg-primary-500/10 text-primary-700 px-2 py-0.5 font-semibold">Skill</span>
+              <span class="text-ink-muted">acquired 2024</span>
+              <span class="text-secondary-700 font-semibold ml-auto">P1 · Strong</span>
+            </div>
+            <p class="mt-2 text-[13px] font-medium leading-snug">LLM evals · prompt regression harness · LangSmith + custom scoring.</p>
+            <p class="mt-2 text-[10px] text-gold-700">⚠ Needs metric · "improved by ?%"</p>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-ink-line bg-ink-bg p-4 flex flex-col items-center justify-center text-center">
+            <span class="text-2xl text-ink-muted">+</span>
+            <p class="mt-1 text-[13px] font-medium text-ink-soft">Add a highlight manually</p>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-6 flex items-center justify-between text-[12px] text-ink-muted">
+          <span>Showing 1-6 of 23</span>
+          <div class="flex gap-1.5">
+            <button class="rounded-lg border border-ink-line bg-white px-3 py-1.5">← Prev</button>
+            <button class="rounded-lg border border-ink-line bg-white px-3 py-1.5">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CRITIQUE-BRIEF FOOTER ========================= -->
+<section id="for-critique" class="scroll-mt max-w-[1280px] mx-auto px-6 pt-16 pb-24">
+  <div class="rounded-2xl border-2 border-primary-300 p-8" style="background:linear-gradient(135deg,#E6FAF8 0%, #FFFFFF 60%);">
+    <p class="text-[11px] uppercase tracking-[0.18em] text-primary-700 font-bold">For the next reviewer</p>
+    <h2 class="mt-2 text-2xl md:text-3xl font-bold tracking-tight">Brief for the cloud-design Claude</h2>
+    <p class="mt-3 text-[14px] text-ink-soft max-w-3xl">Paste this entire HTML as the source of truth. The previous critique was based on a homepage-only file — discard it. Every screen here has a <code>data-screen</code> ID; cite IDs in feedback so we can map back to the JSX file.</p>
+
+    <div class="mt-6 grid md:grid-cols-2 gap-5">
+      <div class="rounded-xl bg-white border border-ink-line p-5">
+        <p class="text-[12px] uppercase tracking-wide text-primary-700 font-bold">What to critique</p>
+        <ul class="mt-2 space-y-1.5 text-[13px] list-disc pl-5">
+          <li>Hierarchy flaws within each screen (Rams · less-but-better)</li>
+          <li>Affordance clarity — is the next action obvious in 6 seconds? (Norman)</li>
+          <li>Cross-screen consistency: CTA shape, badge style, score-circle size, headline rhythm</li>
+          <li>Pillar transitions: does Scout → Sync → Sage → Broadcast feel like one OS or four products?</li>
+          <li>Truth signals — every "92% match" / "Voice 91%" badge: too many? credible?</li>
+        </ul>
+      </div>
+      <div class="rounded-xl bg-white border border-ink-line p-5">
+        <p class="text-[12px] uppercase tracking-wide text-primary-700 font-bold">What NOT to critique</p>
+        <ul class="mt-2 space-y-1.5 text-[13px] list-disc pl-5">
+          <li>Section ordering inside a screen — these are static stacks, not tabs</li>
+          <li>Anything marked APPROX badge — inner widget not yet read; ignore micro-detail there</li>
+          <li>Mock data values (numbers, names) — placeholders</li>
+          <li>Tailwind CDN font fallback if Fraunces fails to load (it's only on display headings)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-xl bg-ink-bg border border-ink-line p-5">
+      <p class="text-[11px] uppercase tracking-wide text-ink-muted font-semibold">Verification status (calibration)</p>
+      <p class="mt-2 text-[13px]">17 screens marked <span class="verified-badge px-1.5 py-0.5 rounded-full text-[10px] font-medium">VERIFIED</span> — rendered from full <code>page.tsx</code> source.</p>
+      <p class="mt-1 text-[13px]">9 screens marked <span class="approx-badge px-1.5 py-0.5 rounded-full text-[10px] font-medium">APPROX</span> — page shell read, inner React components inferred from naming + neighbour patterns. Treat their detail with care.</p>
+      <p class="mt-3 text-[12px] text-ink-muted">Source repo (private): <code>/Users/satvikjain/Documents/linkright_production/repo/website/src/app/</code> · branch <code>claude/milestone-2026-05-02-spec</code> · captured 2026-05-06.</p>
+    </div>
+  </div>
+
+  <p class="mt-10 text-center text-[12px] text-ink-muted">Link<span class="text-primary-700 font-bold">Right</span> · combined design mockup · 26 screens · 4 pillars · single-file source-of-truth</p>
+</section>
+
+</body>
+</html>
